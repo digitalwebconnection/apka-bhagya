@@ -1,0 +1,25 @@
+import type { CityOption } from "../types/kundli";
+
+export const INDIAN_CITIES: CityOption[] = [
+  { id: "new-delhi", name: "New Delhi", state: "Delhi", country: "India", displayName: "New Delhi, Delhi, India", lat: 28.6139, lon: 77.209, timeZone: "Asia/Kolkata" },
+  { id: "mumbai", name: "Mumbai", state: "Maharashtra", country: "India", displayName: "Mumbai, Maharashtra, India", lat: 19.076, lon: 72.8777, timeZone: "Asia/Kolkata" },
+  { id: "bengaluru", name: "Bengaluru", state: "Karnataka", country: "India", displayName: "Bengaluru, Karnataka, India", lat: 12.9716, lon: 77.5946, timeZone: "Asia/Kolkata" },
+  { id: "hyderabad", name: "Hyderabad", state: "Telangana", country: "India", displayName: "Hyderabad, Telangana, India", lat: 17.385, lon: 78.4867, timeZone: "Asia/Kolkata" },
+  { id: "chennai", name: "Chennai", state: "Tamil Nadu", country: "India", displayName: "Chennai, Tamil Nadu, India", lat: 13.0827, lon: 80.2707, timeZone: "Asia/Kolkata" },
+  { id: "kolkata", name: "Kolkata", state: "West Bengal", country: "India", displayName: "Kolkata, West Bengal, India", lat: 22.5726, lon: 88.3639, timeZone: "Asia/Kolkata" },
+  { id: "pune", name: "Pune", state: "Maharashtra", country: "India", displayName: "Pune, Maharashtra, India", lat: 18.5204, lon: 73.8567, timeZone: "Asia/Kolkata" },
+  { id: "ahmedabad", name: "Ahmedabad", state: "Gujarat", country: "India", displayName: "Ahmedabad, Gujarat, India", lat: 23.0225, lon: 72.5714, timeZone: "Asia/Kolkata" },
+  { id: "jaipur", name: "Jaipur", state: "Rajasthan", country: "India", displayName: "Jaipur, Rajasthan, India", lat: 26.9124, lon: 75.7873, timeZone: "Asia/Kolkata" },
+  { id: "varanasi", name: "Varanasi", state: "Uttar Pradesh", country: "India", displayName: "Varanasi, Uttar Pradesh, India", lat: 25.3176, lon: 82.9739, timeZone: "Asia/Kolkata" },
+  { id: "lucknow", name: "Lucknow", state: "Uttar Pradesh", country: "India", displayName: "Lucknow, Uttar Pradesh, India", lat: 26.8467, lon: 80.9462, timeZone: "Asia/Kolkata" },
+  { id: "chandigarh", name: "Chandigarh", state: "Chandigarh", country: "India", displayName: "Chandigarh, India", lat: 30.7333, lon: 76.7794, timeZone: "Asia/Kolkata" },
+  { id: "indore", name: "Indore", state: "Madhya Pradesh", country: "India", displayName: "Indore, Madhya Pradesh, India", lat: 22.7196, lon: 75.8577, timeZone: "Asia/Kolkata" },
+  { id: "bhopal", name: "Bhopal", state: "Madhya Pradesh", country: "India", displayName: "Bhopal, Madhya Pradesh, India", lat: 23.2599, lon: 77.4126, timeZone: "Asia/Kolkata" },
+  { id: "surat", name: "Surat", state: "Gujarat", country: "India", displayName: "Surat, Gujarat, India", lat: 21.1702, lon: 72.8311, timeZone: "Asia/Kolkata" },
+  { id: "kochi", name: "Kochi", state: "Kerala", country: "India", displayName: "Kochi, Kerala, India", lat: 9.9312, lon: 76.2673, timeZone: "Asia/Kolkata" },
+  { id: "patna", name: "Patna", state: "Bihar", country: "India", displayName: "Patna, Bihar, India", lat: 25.5941, lon: 85.1376, timeZone: "Asia/Kolkata" },
+  { id: "ujjain", name: "Ujjain", state: "Madhya Pradesh", country: "India", displayName: "Ujjain, Madhya Pradesh, India", lat: 23.1765, lon: 75.7885, timeZone: "Asia/Kolkata" },
+  { id: "guwahati", name: "Guwahati", state: "Assam", country: "India", displayName: "Guwahati, Assam, India", lat: 26.1445, lon: 91.7362, timeZone: "Asia/Kolkata" },
+  { id: "nagpur", name: "Nagpur", state: "Maharashtra", country: "India", displayName: "Nagpur, Maharashtra, India", lat: 21.1458, lon: 79.0882, timeZone: "Asia/Kolkata" },
+  { id: "keshod", name: "Keshod", state: "Gujarat", country: "India", displayName: "Keshod, Gujarat, India", lat: 21.3033, lon: 70.2486, timeZone: "Asia/Kolkata" },
+];

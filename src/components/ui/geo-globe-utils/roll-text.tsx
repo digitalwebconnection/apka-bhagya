@@ -1,0 +1,15 @@
+import { cn } from "../../../lib/utils";
+
+export function RollText({
+  text,
+  className,
+}: {
+  text: string;
+  className?: string;
+}) {
+  return (
+    <span className={cn("inline-block tabular-nums", className)}>
+      {text}
+    </span>
+  );
+}

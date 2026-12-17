@@ -1,0 +1,96 @@
+:root,
+[data-mode="night"] {
+  --astro-wheel-primary: #facc15;
+  --astro-wheel-secondary: rgba(250, 204, 21, 0.35);
+  --astro-wheel-track: rgba(250, 204, 21, 0.14);
+  --astro-wheel-glow: rgba(250, 204, 21, 0.45);
+}
+
+[data-mode="day"] {
+  --astro-wheel-primary: #d97706;
+  --astro-wheel-secondary: rgba(180, 83, 9, 0.35);
+  --astro-wheel-track: rgba(180, 83, 9, 0.12);
+  --astro-wheel-glow: rgba(217, 119, 6, 0.28);
+}
+
+.astro-loader-wheel {
+  display: block;
+  overflow: visible;
+  animation: astro-loader-fadeIn 0.35s ease-out forwards;
+}
+
+.astro-wheel-outer {
+  transform-origin: 100px 100px;
+  animation: astro-wheel-spin 24s linear infinite;
+}
+
+.astro-wheel-orbit {
+  transform-origin: 100px 100px;
+  animation: astro-wheel-spin 3.2s cubic-bezier(0.45, 0.15, 0.55, 0.85) infinite;
+}
+
+.astro-wheel-inner-star {
+  transform-origin: 100px 100px;
+  animation: astro-wheel-spinReverse 16s linear infinite;
+}
+
+.astro-wheel-core {
+  transform-origin: 100px 100px;
+  animation: astro-wheel-breathe 2.4s ease-in-out infinite;
+}
+
+.astro-btn-spinner {
+  display: inline-block;
+  border-radius: 9999px;
+  border: 2px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-top-color: currentColor;
+  animation: astro-wheel-spin 0.7s linear infinite;
+}
+
+@keyframes astro-wheel-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes astro-wheel-spinReverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes astro-wheel-breathe {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes astro-loader-fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .astro-wheel-outer,
+  .astro-wheel-orbit,
+  .astro-wheel-inner-star,
+  .astro-wheel-core {
+    animation: astro-loader-fadeIn 0.3s ease-out forwards;
+  }
+
+  .astro-btn-spinner {
+    animation: astro-loader-fadeIn 0.25s ease-out forwards;
+    border-color: currentColor;
+    opacity: 0.85;
+  }
+}

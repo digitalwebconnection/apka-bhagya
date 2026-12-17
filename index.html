@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0B0907" />
+    <script>
+      (function () {
+        try {
+          var saved = window.localStorage.getItem('astro-theme-mode');
+          var pref =
+            saved === 'auto' || saved === 'day' || saved === 'night'
+              ? saved
+              : 'auto';
+          var isDark =
+            pref === 'night' ||
+            (pref === 'auto' &&
+              (!window.matchMedia ||
+                window.matchMedia('(prefers-color-scheme: dark)').matches));
+          var mode = isDark ? 'night' : 'day';
+          var root = document.documentElement;
+          root.dataset.mode = mode;
+          root.classList.toggle('dark', isDark);
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) {
+            meta.setAttribute(
+              'content',
+              pref === 'auto' ? 'dark light' : isDark ? 'dark' : 'light'
+            );
+          }
+          var themeMeta = document.querySelector('meta[name="theme-color"]');
+          if (themeMeta) {
+            themeMeta.setAttribute('content', isDark ? '#0B0907' : '#FFFFFF');
+          }
+        } catch (e) {
+          document.documentElement.dataset.mode = 'night';
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+    <title>Astro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=Noto+Serif+Devanagari:wght@600;700&family=Playfair+Display:ital,wght@0,500..800;1,500..700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

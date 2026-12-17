@@ -1,0 +1,755 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: "CleanAmpersand";
+  src: local("Georgia"), local("Segoe UI"), local("Arial");
+  unicode-range: U+0026;
+}
+
+@theme {
+  --color-white: #FFFFFF;
+  --color-offwhite: #FAF7F2;
+  --color-black: #0B0907;
+  --color-card-dark: #14100C;
+
+  --color-gold: #FACC15;
+  --color-gold-bright: #FACC15;
+  --color-brown: #7C4D2B;
+  --color-brown-dark: #3B2616;
+
+  --color-ink-light: #1C1510;
+  --color-muted-light: #5C5046;
+  --color-ink-dark: #FAF7F2;
+  --color-muted-dark: #B8ADA0;
+
+  --color-border-light: #E5DDD0;
+  --color-border-dark: #2E2419;
+
+  --font-heading: "CleanAmpersand", "Playfair Display", serif;
+  --font-body: "Inter", sans-serif;
+
+  --color-lumesec: var(--lumesec);
+  --color-lumesec-foreground: var(--lumesec-foreground);
+  --color-lumesec-soft: var(--lumesec-soft);
+  --color-lumesec-shine: var(--lumesec-shine);
+  --color-lumesec-glint: var(--lumesec-glint);
+  --color-lumesec-success: var(--lumesec-success);
+  --color-lumesec-warning: var(--lumesec-warning);
+  --color-lumesec-info: var(--lumesec-info);
+  --color-foreground: var(--tone-text);
+  --color-muted-foreground: var(--tone-body);
+  --color-card: var(--tone-card);
+  --color-border: var(--tone-border);
+  --color-background: var(--tone-bg);
+}
+
+:root,
+[data-mode="night"] {
+  --tone-bg: var(--color-black);
+  --tone-surface: var(--color-card-dark);
+  --tone-card: var(--color-card-dark);
+  --tone-text: var(--color-ink-dark);
+  --tone-body: var(--color-muted-dark);
+  --tone-border: var(--color-border-dark);
+  --tone-gold: var(--color-gold);
+  --tone-brown: var(--color-brown);
+  --tone-brown-soft: var(--color-brown-dark);
+  --tone-btn-bg: var(--color-gold);
+  --tone-btn-text: var(--color-black);
+  --lumesec: #FACC15;
+  --lumesec-foreground: #0B0907;
+  --lumesec-soft: #FDE047;
+  --lumesec-shine: #FFFFFF;
+  --lumesec-glint: #FEF3C7;
+  --lumesec-success: #10B981;
+  --lumesec-warning: #F59E0B;
+  --lumesec-info: #A78BFA;
+  color-scheme: dark;
+}
+
+[data-mode="day"] {
+  --tone-bg: var(--color-white);
+  --tone-surface: var(--color-offwhite);
+  --tone-card: var(--color-white);
+  --tone-text: var(--color-ink-light);
+  --tone-body: var(--color-muted-light);
+  --tone-border: var(--color-border-light);
+  --tone-gold: var(--color-gold);
+  --tone-brown: var(--color-brown);
+  --tone-brown-soft: var(--color-offwhite);
+  --tone-btn-bg: var(--color-brown);
+  --tone-btn-text: var(--color-white);
+  --lumesec: #D97706;
+  --lumesec-foreground: #1C1510;
+  --lumesec-soft: #FACC15;
+  --lumesec-shine: #9A5B25;
+  --lumesec-glint: #FDE047;
+  --lumesec-success: #059669;
+  --lumesec-warning: #D97706;
+  --lumesec-info: #7C4D2B;
+  color-scheme: light;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-body);
+    background-color: var(--tone-bg);
+    color: var(--tone-body);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    color: var(--tone-text);
+    letter-spacing: -0.02em;
+  }
+
+  :where(a, button, input, textarea, select):focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
+  img,
+  picture,
+  canvas {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+  }
+}
+
+@keyframes zodiac-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.orbit-ring-spin {
+  transform-origin: center;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: zodiac-spin 60s linear infinite;
+  }
+}
+
+.orbit-ring-spin-reverse {
+  transform-origin: center;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: zodiac-spin 60s linear infinite reverse;
+  }
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: marquee-scroll 32s linear infinite;
+  }
+}
+
+.marquee-container:hover .marquee-track,
+.marquee-container:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes ripple {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(0.94);
+  }
+}
+
+.animate-ripple {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: ripple 4s ease-in-out infinite;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+}
+
+@keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+  }
+}
+
+.animate-marquee {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: marquee var(--duration) linear infinite;
+  }
+}
+
+.animate-marquee-vertical {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: marquee-vertical var(--duration) linear infinite;
+  }
+}
+
+@keyframes orbit {
+  0% {
+    transform: rotate(calc(var(--angle) * 1deg))
+      translateY(calc(var(--radius) * 1px))
+      rotate(calc(var(--angle) * -1deg));
+  }
+  100% {
+    transform: rotate(calc(var(--angle) * 1deg + 360deg))
+      translateY(calc(var(--radius) * 1px))
+      rotate(calc((var(--angle) * -1deg) - 360deg));
+  }
+}
+
+.animate-orbit {
+  transform: rotate(calc(var(--angle) * 1deg))
+    translateY(calc(var(--radius) * 1px))
+    rotate(calc(var(--angle) * -1deg));
+  @media (prefers-reduced-motion: no-preference) {
+    animation: orbit calc(var(--duration) * 1s) linear infinite;
+  }
+}
+
+@keyframes shine {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+.animate-shine {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: shine var(--duration, 14s) infinite linear;
+  }
+}
+
+@keyframes shiny-text {
+  0%,
+  90%,
+  100% {
+    background-position: calc(-100% - var(--shiny-width)) 0;
+  }
+  30%,
+  60% {
+    background-position: calc(100% + var(--shiny-width)) 0;
+  }
+}
+
+.animate-shiny-text {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: shiny-text 6s infinite;
+  }
+}
+
+/* View Transitions API circular theme reveal & fallback */
+html[data-theme-vt="active"] *,
+html[data-theme-vt="active"] *::before,
+html[data-theme-vt="active"] *::after {
+  transition: none !important;
+}
+
+html[data-theme-vt="active"]::view-transition-group(root) {
+  animation-duration: var(--theme-vt-duration, 800ms);
+}
+
+html[data-theme-vt="active"]::view-transition-old(root),
+html[data-theme-vt="active"]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-theme-vt="active"]::view-transition-old(root) {
+  z-index: 1;
+}
+
+html[data-theme-vt="active"]::view-transition-new(root) {
+  z-index: 9999;
+  clip-path: var(--theme-vt-clip-from, circle(0% at 100% 0%));
+}
+
+@keyframes theme-icon-out {
+  from {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.45);
+  }
+}
+
+@keyframes theme-icon-in {
+  from {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.45);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+html[data-theme-vt="active"]::view-transition-group(astro-theme-toggle-icon) {
+  z-index: 10000;
+  animation-duration: 420ms;
+}
+
+html[data-theme-vt="active"]::view-transition-old(astro-theme-toggle-icon) {
+  animation: theme-icon-out 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  mix-blend-mode: normal;
+}
+
+html[data-theme-vt="active"]::view-transition-new(astro-theme-toggle-icon) {
+  animation: theme-icon-in 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  mix-blend-mode: normal;
+}
+
+@keyframes theme-fade-fallback {
+  from {
+    opacity: 0.78;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+html[data-theme-fade="active"] body {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: theme-fade-fallback 380ms ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   Today's Panchang (Panchangam) — Scoped Light Saffron/Gold Design System
+   ========================================================================== */
+.panchang-surface {
+  color-scheme: light;
+  --panchang-bg: #FFFBF4;
+  --panchang-surface: #FDF6EA;
+  --panchang-card: #FFFFFF;
+  --panchang-border: #EDE0CC;
+  --panchang-border-strong: #DFC8A6;
+  --panchang-ink: #1E1510;
+  --panchang-muted: #615247;
+  --panchang-saffron: #D97706;
+  --panchang-saffron-deep: #B45309;
+  --panchang-gold: #C68B19;
+  background-color: var(--panchang-bg);
+  color: var(--panchang-muted);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+[data-mode="night"] .panchang-surface {
+  color-scheme: dark;
+  --panchang-bg: #0B0907;
+  --panchang-surface: #14100C;
+  --panchang-card: #16110C;
+  --panchang-border: #2E2419;
+  --panchang-border-strong: #3A2C1E;
+  --panchang-ink: #FAF7F2;
+  --panchang-muted: #B8ADA0;
+  --panchang-saffron: #FACC15;
+  --panchang-saffron-deep: #F59E0B;
+  --panchang-gold: #FACC15;
+}
+
+.panchang-surface h1,
+.panchang-surface h2,
+.panchang-surface h3,
+.panchang-surface h4 {
+  color: var(--panchang-ink);
+  font-family: var(--font-heading);
+}
+
+.panchang-surface .panchang-hero-night {
+  color-scheme: dark;
+  color: #B8ADA0;
+}
+
+.panchang-surface .panchang-hero-night h1 {
+  color: #FAF7F2;
+}
+
+.panchang-surface .panchang-card-dark h2,
+.panchang-surface .panchang-card-dark h3,
+.panchang-surface .panchang-card-dark h4,
+.panchang-surface .panchang-section-night h2,
+.panchang-surface .panchang-section-night h3,
+.panchang-surface .panchang-section-night h4 {
+  color: #FAF7F2;
+}
+
+.panchang-content-root {
+  overflow-anchor: none;
+}
+
+.panchang-section-anchor {
+  scroll-margin-top: calc(var(--panchang-nav-offset, 57px) + 64px);
+}
+
+@media (min-width: 768px) {
+  .panchang-section-anchor {
+    scroll-margin-top: calc(var(--panchang-nav-offset, 73px) + 64px);
+  }
+}
+
+/* State-aware sticky section nav */
+.panchang-subnav-shell {
+  position: sticky;
+  top: var(--panchang-nav-offset, 57px);
+  z-index: 30;
+  container-type: scroll-state;
+  container-name: panchang-subnav;
+}
+
+@media (min-width: 768px) {
+  .panchang-subnav-shell {
+    top: var(--panchang-nav-offset, 73px);
+  }
+}
+
+.panchang-subnav-inner {
+  border-bottom: 1px solid #EDE0CC;
+  background-color: rgb(255 251 244 / 0.9);
+  backdrop-filter: blur(12px);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+[data-mode="night"] .panchang-subnav-inner {
+  border-bottom-color: #2E2419;
+  background-color: rgb(20 16 12 / 0.92);
+}
+
+@container panchang-subnav scroll-state(stuck: top) {
+  .panchang-subnav-inner {
+    background-color: rgb(255 255 255 / 0.97);
+    border-color: #DFC8A6;
+    box-shadow: 0 8px 24px -10px rgb(124 77 43 / 0.16);
+  }
+
+  [data-mode="night"] .panchang-subnav-inner {
+    background-color: rgb(14 11 8 / 0.97);
+    border-color: #3A2C1E;
+    box-shadow: 0 10px 26px -10px rgb(0 0 0 / 0.65);
+  }
+}
+
+.panchang-subnav-links {
+  scroll-target-group: auto;
+  scrollbar-width: none;
+}
+
+.panchang-subnav-links::-webkit-scrollbar {
+  display: none;
+}
+
+.panchang-subnav-link {
+  position: relative;
+  color: #615247;
+}
+
+.panchang-subnav-link:hover {
+  border-color: #E5D6BE;
+  background-color: #FFFFFF;
+  color: #1E1510;
+}
+
+[data-mode="night"] .panchang-subnav-link {
+  color: #B8ADA0;
+}
+
+[data-mode="night"] .panchang-subnav-link:hover {
+  border-color: #3A2C1E;
+  background-color: #1F1811;
+  color: #FAF7F2;
+}
+
+.panchang-subnav-dot {
+  background-color: #D97706;
+}
+
+[data-mode="night"] .panchang-subnav-dot {
+  background-color: #FACC15;
+}
+
+.panchang-subnav-link:is(:target-current, .target-current) {
+  background-color: #FEF3C7;
+  border-color: #F59E0B;
+  color: #92400E;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgb(180 83 9 / 0.08);
+}
+
+[data-mode="night"] .panchang-subnav-link:is(:target-current, .target-current) {
+  background-color: rgb(250 204 21 / 0.14);
+  border-color: rgb(250 204 21 / 0.55);
+  color: #FACC15;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+}
+
+.panchang-subnav-link:is(:target-current, .target-current) .panchang-subnav-dot {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Responsive Planetary Positions table with container query stacking */
+.panchang-table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.panchang-planet-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  --label-2: "Rashi";
+  --label-3: "Longitude";
+  --label-4: "Nakshatra";
+  --label-5: "Pada";
+}
+
+.panchang-planet-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+
+.panchang-planet-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+}
+
+@container (width < 520px) {
+  .panchang-planet-table,
+  .panchang-planet-table thead,
+  .panchang-planet-table tbody,
+  .panchang-planet-table tr,
+  .panchang-planet-table th,
+  .panchang-planet-table td {
+    display: block;
+  }
+
+  .panchang-planet-table thead {
+    display: none;
+  }
+
+  .panchang-planet-table tbody tr {
+    margin-block-end: 0.75rem;
+    border: 1px solid #EDE0CC;
+    border-radius: 0.875rem;
+    background-color: #FFFFFF;
+    overflow: hidden;
+  }
+
+  .panchang-planet-table tbody tr:last-child {
+    margin-block-end: 0;
+  }
+
+  .panchang-planet-table tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background-color: #FDF6EA;
+    border-bottom: 1px solid #EDE0CC;
+    padding: 0.625rem 0.875rem;
+  }
+
+  .panchang-planet-table tbody td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.5rem 0.875rem;
+    border-bottom: 1px dashed #F3EAD9;
+  }
+
+  .panchang-planet-table tbody td:last-child {
+    border-bottom: none;
+  }
+
+  .panchang-planet-table tbody td::before {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #7C6A5C;
+  }
+
+  [data-mode="night"] .panchang-planet-table tbody tr {
+    border-color: #2E2419;
+    background-color: #16110C;
+  }
+
+  [data-mode="night"] .panchang-planet-table tbody th {
+    background-color: #1D1610;
+    border-bottom-color: #2E2419;
+  }
+
+  [data-mode="night"] .panchang-planet-table tbody td {
+    border-bottom-color: #261D15;
+  }
+
+  [data-mode="night"] .panchang-planet-table tbody td::before {
+    color: #A89A8B;
+  }
+
+  .panchang-planet-table tbody td:nth-child(2)::before {
+    content: var(--label-2);
+  }
+  .panchang-planet-table tbody td:nth-child(3)::before {
+    content: var(--label-3);
+  }
+  .panchang-planet-table tbody td:nth-child(4)::before {
+    content: var(--label-4);
+  }
+  .panchang-planet-table tbody td:nth-child(5)::before {
+    content: var(--label-5);
+  }
+}
+
+/* Skeleton shimmer */
+@keyframes panchang-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.panchang-skeleton {
+  background: linear-gradient(90deg, #F6EFE2 25%, #FFF9EE 50%, #F6EFE2 75%);
+  background-size: 200% 100%;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: panchang-shimmer 1.5s ease-in-out infinite;
+  }
+}
+
+[data-mode="night"] .panchang-skeleton {
+  background: linear-gradient(90deg, #17120D 25%, #241C14 50%, #17120D 75%);
+  background-size: 200% 100%;
+}
+
+/* DayPicker warm saffron theme overrides inside Panchang popover */
+.panchang-daypicker .rdp-root {
+  --rdp-accent-color: #D97706;
+  --rdp-accent-background-color: #FEF3C7;
+  --rdp-today-color: #B45309;
+  --rdp-day-height: 36px;
+  --rdp-day-width: 36px;
+  font-family: var(--font-body);
+  color: #1E1510;
+}
+
+.panchang-daypicker-night .rdp-root {
+  --rdp-accent-color: #FACC15;
+  --rdp-accent-background-color: rgba(250, 204, 21, 0.2);
+  --rdp-today-color: #FACC15;
+  color: #FAF7F2;
+}
+
+.panchang-daypicker-night .rdp-dropdown {
+  background-color: #18120D;
+  color: #FAF7F2;
+}
+
+/* From Uiverse.io by eslam-hany - https://uiverse.io/eslam-hany/nasty-zebra-54 */
+/* MIT License, Copyright (c) eslam-hany (Eslam Hany) */
+.relocation-pillar-card {
+  position: relative;
+  cursor: pointer;
+}
+
+.relocation-pillar-card::before,
+.relocation-pillar-card::after {
+  position: absolute;
+  content: "";
+  width: 18%;
+  height: 18%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #1C1510;
+  background-color: rgba(253, 230, 138, 0.94);
+  pointer-events: none;
+  z-index: 15;
+  transition: all 0.5s;
+}
+
+[data-mode="night"] .relocation-pillar-card::before,
+[data-mode="night"] .relocation-pillar-card::after {
+  color: #FACC15;
+  background-color: rgba(42, 29, 15, 0.96);
+}
+
+.relocation-pillar-card::before {
+  top: 0;
+  right: 0;
+  border-radius: 0 24px 0 100%;
+}
+
+.relocation-pillar-card::after {
+  bottom: 0;
+  left: 0;
+  border-radius: 0 100% 0 24px;
+}
+
+.relocation-pillar-card:hover::before,
+.relocation-pillar-card:hover::after {
+  width: 100%;
+  height: 100%;
+  border-radius: 24px;
+  transition: all 0.5s;
+}
