@@ -5,7 +5,7 @@ import DailyHoroscopeSection from "../Services/daily-horoscope/sections/DailyHor
 import AllToolsGridSection from "./sections/tools/AllToolsGridSection";
 import TestimonialsSection from "./sections/testimonials/TestimonialsSection";
 import FaqSection from "./sections/faq/FaqSection";
-import FinalCTA from "./sections/final-cta/FinalCTA";
+
 
 export default function Home() {
   return (
@@ -13,11 +13,11 @@ export default function Home() {
       <Hero />
       <ServicesGrid />
       <DailyHoroscopeSection />
-      <AllToolsGridSection />
       <TodayPanchangSection />
+      <AllToolsGridSection />
       <TestimonialsSection />
       <FaqSection />
-      <FinalCTA />
+
     </>
   );
 }

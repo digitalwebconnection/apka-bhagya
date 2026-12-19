@@ -30,7 +30,6 @@ export default function BlurFade({
   direction = "up",
   inView = true,
   inViewMargin = "-40px",
-  blur = "6px",
 }: BlurFadeProps) {
   const ref = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = Boolean(useReducedMotion());
@@ -49,12 +48,10 @@ export default function BlurFade({
     hidden: {
       [axis]: hiddenOffset,
       opacity: 0,
-      filter: `blur(${blur})`,
     },
     visible: {
       [axis]: 0,
       opacity: 1,
-      filter: "blur(0px)",
     },
   };
 

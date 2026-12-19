@@ -4,6 +4,7 @@ const SECTION_NAV_ITEMS = [
   { id: "panchang-details", label: "Details" },
   { id: "inauspicious-timings", label: "Inauspicious" },
   { id: "running-now", label: "Running Now" },
+  { id: "gujarati-calendar", label: "Calendar" },
 ] as const;
 
 interface SectionSubnavProps {

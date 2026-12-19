@@ -131,7 +131,7 @@ function SceneStaticFallback({ isNight }: { isNight: boolean }) {
       }
       animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       transition={{ duration: prefersReducedMotion ? 0 : 0.7, ease: "easeOut" }}
-      className="relative flex h-[400px] w-full items-center justify-center sm:h-[480px] lg:h-[560px]"
+      className="relative flex h-100 w-full items-center justify-center sm:h-120 lg:h-140"
     >
       <div
         aria-hidden="true"

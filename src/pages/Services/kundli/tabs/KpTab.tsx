@@ -3,7 +3,6 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import AnimatedShinyText from "../../../../components/ui/AnimatedShinyText";
 import BlurFade from "../../../../components/ui/BlurFade";
 import BorderBeam from "../../../../components/ui/BorderBeam";
-import Floating3DParticles from "../../../../components/ui/Floating3DParticles";
 import ShineBorder from "../../../../components/ui/ShineBorder";
 import TiltGlowCard from "../../../../components/ui/TiltGlowCard";
 import { useTheme } from "../../../../hooks/useTheme";
@@ -11,6 +10,9 @@ import Loader from "../../../../components/common/Loader";
 import KundliChart from "../components/KundliChart";
 import type { ChartStyle, MockKundliResult } from "../types/kundli";
 
+const Floating3DParticles = lazy(
+  () => import("../../../../components/ui/Floating3DParticles"),
+);
 const CelestialGlobe3D = lazy(
   () => import("../../../../components/ui/CelestialGlobe3D"),
 );
@@ -376,14 +378,16 @@ export default function KpTab({
               duration={16}
               shineColor={shineColors}
             />
-            <Floating3DParticles
-              quantity={45}
-              color={isNight ? "#FACC15" : "#9A5B1F"}
-              size={2.2}
-              opacity={isNight ? 0.25 : 0.22}
-              drift={0.25}
-              depth={0.55}
-            />
+            <Suspense fallback={null}>
+              <Floating3DParticles
+                quantity={45}
+                color={isNight ? "#FACC15" : "#9A5B1F"}
+                size={2.2}
+                opacity={isNight ? 0.25 : 0.22}
+                drift={0.25}
+                depth={0.55}
+              />
+            </Suspense>
             {!isNight && (
               <div
                 aria-hidden="true"

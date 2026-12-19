@@ -176,11 +176,8 @@ export function AnimatedThemeToggler({
     [cancelAnim, duration, onClick, toggleMode],
   );
 
-  const modeLabel = isNight ? "Switch to Day mode" : "Switch to Night mode";
+  const modeLabel = isNight ? "Switch to Light mode" : "Switch to Dark mode";
   const sizeClass = size === "sm" ? "h-9 w-9" : "h-10 w-10";
-  const toneClass = isNight
-    ? "text-gold hover:bg-gold/10"
-    : "text-brown hover:bg-(--tone-surface)";
 
   return (
     <button
@@ -189,7 +186,7 @@ export function AnimatedThemeToggler({
       onClick={handleClick}
       aria-label={modeLabel}
       title={modeLabel}
-      className={`inline-flex shrink-0 items-center justify-center rounded-full border border-brown/60 bg-(--tone-bg) transition-colors hover:border-gold ${sizeClass} ${toneClass} ${className}`.trim()}
+      className={`inline-flex shrink-0 items-center justify-center rounded-full border border-(--border) bg-(--surface) text-primary-text transition-colors hover:border-primary hover:bg-primary/10 ${sizeClass} ${className}`.trim()}
       {...props}
     >
       <span

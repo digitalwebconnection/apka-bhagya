@@ -5,7 +5,7 @@ export default function DashaScrollIllustration() {
   const prefersReducedMotion = Boolean(useReducedMotion());
 
   return (
-    <div className="relative mx-auto flex h-[240px] w-[260px] items-center justify-center select-none sm:h-[280px] sm:w-[310px]">
+    <div className="relative mx-auto flex h-60 w-65 items-center justify-center select-none sm:h-70 sm:w-77.5">
       {/* Soft Pulsing Golden Platform Aura */}
       <motion.div
         aria-hidden="true"
@@ -34,6 +34,10 @@ export default function DashaScrollIllustration() {
         <img
           src={dashaScroll3d}
           alt="Golden Vedic scroll with embossed Om symbol, feather quill in a brass inkwell, resting on a glowing circular zodiac wheel platform"
+          width={640}
+          height={640}
+          loading="lazy"
+          decoding="async"
           className="h-full w-full object-contain drop-shadow-[0_14px_24px_rgba(227,168,43,0.22)]"
         />
       </motion.div>

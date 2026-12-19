@@ -157,15 +157,18 @@ export default function LoveFormSection() {
 
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
-      const firstRef =
-        (nextErrors.yourName && yourNameRef) ||
-        (nextErrors.yourDob && yourDobRef) ||
-        (nextErrors.yourBirthTime && yourTimeRef) ||
-        (nextErrors.yourLocation && yourLocRef) ||
-        (nextErrors.partnerName && partnerNameRef) ||
-        (nextErrors.partnerDob && partnerDobRef) ||
-        (nextErrors.partnerBirthTime && partnerTimeRef) ||
-        (nextErrors.partnerLocation && partnerLocRef);
+      const firstRef = (
+        [
+          [nextErrors.yourName, yourNameRef],
+          [nextErrors.yourDob, yourDobRef],
+          [nextErrors.yourBirthTime, yourTimeRef],
+          [nextErrors.yourLocation, yourLocRef],
+          [nextErrors.partnerName, partnerNameRef],
+          [nextErrors.partnerDob, partnerDobRef],
+          [nextErrors.partnerBirthTime, partnerTimeRef],
+          [nextErrors.partnerLocation, partnerLocRef],
+        ] as const
+      ).find(([err]) => Boolean(err))?.[1];
       firstRef?.current?.focus();
       return;
     }

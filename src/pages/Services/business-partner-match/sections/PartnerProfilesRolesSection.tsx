@@ -1,13 +1,8 @@
 import { motion, useReducedMotion } from "framer-motion";
 import {
   Calendar,
-  Lightbulb,
   MapPin,
-  MessageSquare,
-  Scale,
-  ShieldCheck,
   Star,
-  TrendingUp,
 } from "lucide-react";
 import BlurFade from "../../../../components/ui/BlurFade";
 import Section from "../../../../components/ui/Section";
@@ -31,7 +26,6 @@ const SIGN_GLYPHS: Record<string, string> = {
 
 const ALL_GLYPHS = ["♈", "♉", "♊", "♋", "♌", "♍", "♎", "♏", "♐", "♑", "♒", "♓"];
 
-const PILLAR_ICONS = [ShieldCheck, TrendingUp, MessageSquare, Scale];
 
 function FourPointStar({ size, className = "" }: { size: number; className?: string }) {
   return (

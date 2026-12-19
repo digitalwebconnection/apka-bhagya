@@ -1,10 +1,11 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, MessageCircle, Sparkles } from "lucide-react";
+import { MessageCircle, Sparkles } from "lucide-react";
 import { HOME_FAQS } from "../../../../data/faqs";
 import { PANDIT_CONFIG, PANDIT_PROFILES } from "../../../../data/pandits";
 import { useTheme } from "../../../../hooks/useTheme";
+import { PATHS } from "../../../../routes/paths";
 import Section from "../../../../components/ui/Section";
 import ChatDrawer from "./ChatDrawer";
 import FaqItem from "./FaqItem";
@@ -100,7 +101,7 @@ export default function FaqSection() {
                   <button
                     type="button"
                     onClick={() => setChatOpen(true)}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#FACC15] px-5 py-2.5 text-xs font-semibold text-ink-light shadow-[0_8px_22px_-6px_rgba(250,204,21,0.45)] transition-colors hover:bg-[#EAB308]"
+                    className="btn-brand inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-xs font-semibold transition-all"
                   >
                     <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Chat with a Pandit</span>
@@ -108,24 +109,13 @@ export default function FaqSection() {
                 )}
 
                 <Link
-                  to="/contact"
-                  className="inline-flex items-center gap-2 rounded-full border border-(--tone-border) bg-(--tone-surface) px-5 py-2.5 text-xs font-semibold text-(--tone-text) transition-colors hover:border-[#FACC15]"
+                  to={PATHS.about}
+                  className="inline-flex items-center gap-2 rounded-lg border border-(--border) bg-(--surface) px-5 py-2.5 text-xs font-semibold text-(--text) transition-colors hover:border-primary hover:text-primary-text"
                 >
-                  <span>Contact us</span>
+                  <span>Learn About Us</span>
                 </Link>
               </div>
             </div>
-
-            <Link
-              to="/faq"
-              className={`group mt-7 inline-flex items-center gap-2 text-sm font-semibold transition-colors hover:underline ${goldText}`}
-            >
-              <span>View all FAQs</span>
-              <ArrowRight
-                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </Link>
           </motion.div>
 
           {/* Right Column: Open Numbered Editorial Accordion */}

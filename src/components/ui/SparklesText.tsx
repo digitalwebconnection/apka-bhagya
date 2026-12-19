@@ -1,10 +1,12 @@
 import {
   useEffect,
+  useRef,
   useState,
   type CSSProperties,
   type ReactNode,
 } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { useInViewport } from "../../lib/devicePerf";
 
 interface SparkleItem {
   id: string;
@@ -87,13 +89,15 @@ export default function SparklesText({
   className = "",
   sparklesCount = 8,
 }: SparklesTextProps) {
+  const hostRef = useRef<HTMLSpanElement>(null);
+  const inView = useInViewport(hostRef, "80px");
   const [sparkles, setSparkles] = useState<SparkleItem[]>(() =>
     Array.from({ length: sparklesCount }, (_, i) => createSparkle(i, colors)),
   );
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion || !inView) return;
 
     const interval = window.setInterval(() => {
       setSparkles((current) =>
@@ -106,10 +110,11 @@ export default function SparklesText({
     }, 150);
 
     return () => window.clearInterval(interval);
-  }, [colors, sparklesCount, prefersReducedMotion]);
+  }, [colors, sparklesCount, prefersReducedMotion, inView]);
 
   return (
     <span
+      ref={hostRef}
       className={`relative inline-block ${className}`}
       style={
         {
@@ -118,16 +123,17 @@ export default function SparklesText({
         } as CSSProperties
       }
     >
-      {sparkles.map((sparkle) => (
-        <SparkleStar
-          key={sparkle.id}
-          x={sparkle.x}
-          y={sparkle.y}
-          color={sparkle.color}
-          delay={sparkle.delay}
-          scale={sparkle.scale}
-        />
-      ))}
+      {inView &&
+        sparkles.map((sparkle) => (
+          <SparkleStar
+            key={sparkle.id}
+            x={sparkle.x}
+            y={sparkle.y}
+            color={sparkle.color}
+            delay={sparkle.delay}
+            scale={sparkle.scale}
+          />
+        ))}
       <span className="relative z-10">{children}</span>
     </span>
   );

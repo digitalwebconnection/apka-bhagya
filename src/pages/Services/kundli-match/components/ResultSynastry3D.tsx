@@ -977,7 +977,7 @@ export default function ResultSynastry3D({
         fallback={<ResultSynastryStatic isNight={isNight} />}
       >
         <Canvas
-          dpr={isMobile ? [1, 1.5] : [1, 2]}
+          dpr={isMobile ? [1, 1.25] : [1, 1.5]}
           camera={{ position: [0, 0.12, 6.7], fov: 36 }}
           frameloop={shouldRender ? "always" : "never"}
           gl={{

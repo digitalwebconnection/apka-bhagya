@@ -685,7 +685,7 @@ export default function PanchangScroll3D(props: PanchangScroll3DProps) {
   return (
     <ScrollErrorBoundary fallback={fallback}>
       <Canvas
-        dpr={isMobile ? [1, 1.5] : [1, 2]}
+        dpr={isMobile ? [1, 1.25] : [1, 1.5]}
         camera={{ position: [0, -0.08, isMobile ? 5.85 : 5.15], fov: 38 }}
         gl={{
           alpha: true,

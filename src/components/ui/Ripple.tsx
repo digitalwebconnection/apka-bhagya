@@ -1,4 +1,5 @@
-import { memo, type ComponentPropsWithoutRef, type CSSProperties } from 'react'
+import { memo, useRef, type ComponentPropsWithoutRef, type CSSProperties } from 'react'
+import { useInViewport } from '../../lib/devicePerf'
 
 interface RippleProps extends ComponentPropsWithoutRef<'div'> {
   mainCircleSize?: number
@@ -17,8 +18,12 @@ const Ripple = memo(function Ripple({
   className = '',
   ...props
 }: RippleProps) {
+  const hostRef = useRef<HTMLDivElement>(null)
+  const inView = useInViewport(hostRef, '100px')
+
   return (
     <div
+      ref={hostRef}
       aria-hidden="true"
       className={`pointer-events-none absolute inset-0 select-none ${className}`}
       {...props}
@@ -31,7 +36,7 @@ const Ripple = memo(function Ripple({
         return (
           <div
             key={i}
-            className="animate-ripple absolute rounded-full border border-solid"
+            className={`${inView ? 'animate-ripple ' : ''}absolute rounded-full border border-solid`}
             style={
               {
                 width: `${size}px`,

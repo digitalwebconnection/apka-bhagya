@@ -212,7 +212,7 @@ export function ResultGrowthPodium3D({
     >
       <SceneBoundary fallback={fallback}>
         <Canvas
-          dpr={lightweight ? [1, 1.25] : [1, 1.6]}
+          dpr={lightweight ? [1, 1.25] : [1, 1.5]}
           camera={{ position: [0, 0.25, 4.75], fov: 40 }}
           gl={{ antialias: true, alpha: true }}
         >

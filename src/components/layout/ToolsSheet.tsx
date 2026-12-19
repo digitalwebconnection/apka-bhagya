@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { X } from 'lucide-react'
 import { ASTROLOGY_SERVICES } from '../../data/services'
+import { useLenisLock } from '../../lib/lenisRegistry'
 
 interface ToolsSheetProps {
   isOpen: boolean
@@ -11,6 +12,7 @@ interface ToolsSheetProps {
 
 export default function ToolsSheet({ isOpen, onClose }: ToolsSheetProps) {
   const prefersReducedMotion = useReducedMotion()
+  useLenisLock(isOpen)
 
   useEffect(() => {
     if (!isOpen) return undefined
@@ -39,6 +41,7 @@ export default function ToolsSheet({ isOpen, onClose }: ToolsSheetProps) {
 
           <motion.div
             id="mobile-tools-sheet"
+            data-lenis-prevent
             role="dialog"
             aria-modal="true"
             aria-label="Astrology Tools"

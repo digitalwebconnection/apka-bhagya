@@ -1,13 +1,18 @@
-import { Suspense } from "react";
+import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import Loader from "../components/common/Loader";
-import About from "../pages/About/About";
-import Contact from "../pages/Contact/Contact";
-import FAQ from "../pages/FAQ/FAQ";
-import Home from "../pages/Home/Home";
-import NotFound from "../pages/NotFound/NotFound";
 import { PATHS } from "./paths";
 import { servicesRoutes } from "./servicesRoutes";
+
+const About = lazy(() => import("../pages/About/About"));
+const Contact = lazy(() => import("../pages/Contact/Contact"));
+const Home = lazy(() => import("../pages/Home/Home"));
+const NotFound = lazy(() => import("../pages/NotFound/NotFound"));
+const PrivacyPolicyPage = lazy(
+  () => import("../pages/Legal/PrivacyPolicyPage"),
+);
+const TermsPage = lazy(() => import("../pages/Legal/TermsPage"));
+const DisclaimerPage = lazy(() => import("../pages/Legal/DisclaimerPage"));
 
 export default function AppRoutes() {
   return (
@@ -15,8 +20,10 @@ export default function AppRoutes() {
       <Routes>
       <Route path={PATHS.home} element={<Home />} />
       <Route path={PATHS.about} element={<About />} />
-      <Route path={PATHS.faq} element={<FAQ />} />
       <Route path={PATHS.contact} element={<Contact />} />
+      <Route path={PATHS.privacyPolicy} element={<PrivacyPolicyPage />} />
+      <Route path={PATHS.terms} element={<TermsPage />} />
+      <Route path={PATHS.disclaimer} element={<DisclaimerPage />} />
 
       {servicesRoutes}
 

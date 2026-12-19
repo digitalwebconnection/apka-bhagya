@@ -5,7 +5,7 @@ import { useReducedMotion } from "framer-motion";
 import * as THREE from "three";
 import GrowthStairs from "./GrowthStairs";
 import PartnerHelix from "./PartnerHelix";
-import { GOLD, isLightweightDevice, SceneBoundary, VIOLET } from "./SceneBoundary";
+import { GOLD, isLightweightDevice, SceneBoundary } from "./SceneBoundary";
 
 interface ThreeDModelProps {
   isNight: boolean;
@@ -97,7 +97,7 @@ export default function ThreeDModel({
     >
       <SceneBoundary fallback={<ThreeDFallback />}>
         <Canvas
-          dpr={lightweight ? [1, 1.25] : [1, 1.6]}
+          dpr={lightweight ? [1, 1.25] : [1, 1.5]}
           camera={{ position: [0, 0.1, 4.95], fov: 40 }}
           gl={{ antialias: true, alpha: true }}
         >

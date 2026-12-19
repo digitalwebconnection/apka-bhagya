@@ -100,7 +100,7 @@ function StatusLabel({
   }
 
   return (
-    <span className="text-[11px] font-medium tracking-[0.14em] uppercase text-[var(--tone-body)]">
+    <span className="text-[11px] font-medium tracking-[0.14em] uppercase text-(--tone-body)">
       {status}
     </span>
   );
@@ -312,7 +312,7 @@ export default function TodayPanchangSection() {
   return (
     <Section
       surface="base"
-      className="relative overflow-hidden border-b border-[var(--tone-border)] py-20 sm:py-24"
+      className="relative overflow-hidden border-b border-(--tone-border) py-20 sm:py-24"
     >
       {/* Atmospheric sky wash */}
       <div
@@ -327,24 +327,24 @@ export default function TodayPanchangSection() {
 
       <div className="relative z-10 mx-auto max-w-7xl px-6">
         {/* Top Masthead */}
-        <div className="flex flex-col justify-between gap-6 border-b border-[var(--tone-border)] pb-8 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-6 border-b border-(--tone-border) pb-8 lg:flex-row lg:items-end">
           <div>
             <p className={`text-xs font-bold tracking-[0.22em] uppercase ${goldText}`}>
               Vedic Observatory · {panchang.weekday}
             </p>
-            <h2 className="mt-2.5 font-heading text-3xl font-bold tracking-tight text-[var(--tone-text)] sm:text-5xl">
+            <h2 className="mt-2.5 font-heading text-3xl font-bold tracking-tight text-(--tone-text) sm:text-5xl">
               {panchang.tithiName}
-              <span className="mx-3 font-normal text-[var(--tone-border)]">/</span>
+              <span className="mx-3 font-normal text-(--tone-border)">/</span>
               <span className={goldText}>{panchang.nakshatra}</span>
             </h2>
-            <p className="mt-2 text-sm text-[var(--tone-body)]">
+            <p className="mt-2 text-sm text-(--tone-body)">
               {panchang.paksha} · {panchang.vara.vedic} · {panchang.illumination}%
               Lunar Illumination
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-5">
-            <div className="inline-flex items-center gap-1.5 border-b border-[var(--tone-border)] pb-1.5 text-xs focus-within:border-[#FACC15]">
+            <div className="inline-flex items-center gap-1.5 border-b border-(--tone-border) pb-1.5 text-xs focus-within:border-[#FACC15]">
               <MapPin className={`h-3.5 w-3.5 ${goldText}`} aria-hidden="true" />
               <label htmlFor={`${baseId}-city`} className="sr-only">
                 Select city for Panchang calculations
@@ -356,10 +356,10 @@ export default function TodayPanchangSection() {
                   const found = PRESET_CITIES.find((c) => c.id === e.target.value);
                   if (found) setLocation(found);
                 }}
-                className="cursor-pointer bg-transparent font-semibold text-[var(--tone-text)] focus:outline-none"
+                className="cursor-pointer bg-transparent font-semibold text-(--tone-text) focus:outline-none"
               >
                 {(location.id === "custom" || location.id === "detected") && (
-                  <option value={location.id} className="bg-[var(--tone-card)]">
+                  <option value={location.id} className="bg-(--tone-card)">
                     {location.name}
                   </option>
                 )}
@@ -367,7 +367,7 @@ export default function TodayPanchangSection() {
                   <option
                     key={city.id}
                     value={city.id}
-                    className="bg-[var(--tone-card)] text-[var(--tone-text)]"
+                    className="bg-(--tone-card) text-(--tone-text)"
                   >
                     {city.name}
                   </option>
@@ -390,7 +390,7 @@ export default function TodayPanchangSection() {
 
             <Link
               to={PATHS.services.dailyTithi}
-              className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-[#FACC15] px-6 py-3 text-sm font-semibold text-[#1C1917] shadow-[0_10px_28px_-6px_rgba(250,204,21,0.45)] transition-all hover:bg-[#EAB308]"
+              className="btn-brand group inline-flex shrink-0 items-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold transition-all"
             >
               <span>Open Full Panchang</span>
               <ArrowRight
@@ -655,16 +655,16 @@ export default function TodayPanchangSection() {
 
           {/* Horizon Anchor Labels */}
           <div className="mt-2 flex flex-wrap items-center justify-between gap-4 text-xs">
-            <span className="inline-flex items-center gap-2 font-semibold text-[var(--tone-text)]">
+            <span className="inline-flex items-center gap-2 font-semibold text-(--tone-text)">
               <Sunrise className={`h-4 w-4 ${goldText}`} aria-hidden="true" />
               <span>Suryodaya · {panchang.sunrise}</span>
             </span>
 
-            <span className="font-mono text-[11px] tracking-wider text-[var(--tone-body)] uppercase">
+            <span className="font-mono text-[11px] tracking-wider text-(--tone-body) uppercase">
               Solar Noon {panchang.solarNoon} · {panchang.daylightDuration} Daylight
             </span>
 
-            <span className="inline-flex items-center gap-2 font-semibold text-[var(--tone-text)]">
+            <span className="inline-flex items-center gap-2 font-semibold text-(--tone-text)">
               <span>Suryastam · {panchang.sunset}</span>
               <Sunset className={`h-4 w-4 ${goldText}`} aria-hidden="true" />
             </span>
@@ -672,7 +672,7 @@ export default function TodayPanchangSection() {
         </motion.div>
 
         {/* Interactive Muhurat & Kaal Horizon Inspector */}
-        <div className="relative grid gap-8 border-t border-[var(--tone-border)] pt-9 sm:grid-cols-2 lg:gap-0 lg:divide-x lg:divide-[var(--tone-border)]">
+        <div className="relative grid gap-8 border-t border-(--tone-border) pt-9 sm:grid-cols-2 lg:gap-0 lg:divide-x lg:divide-(--tone-border)">
           <div className="lg:pr-10">
             <button
               type="button"
@@ -696,10 +696,10 @@ export default function TodayPanchangSection() {
                   variant="auspicious"
                 />
               </div>
-              <p className="mt-2.5 font-heading text-2xl font-bold tracking-tight text-[var(--tone-text)] transition-colors group-hover:text-emerald-500 sm:text-3xl">
+              <p className="mt-2.5 font-heading text-2xl font-bold tracking-tight text-(--tone-text) transition-colors group-hover:text-emerald-500 sm:text-3xl">
                 {panchang.abhijit}
               </p>
-              <p className="mt-1 text-xs text-[var(--tone-body)]">
+              <p className="mt-1 text-xs text-(--tone-body)">
                 Auspicious midday zenith window · hover or tap to highlight on arc
               </p>
             </button>
@@ -716,16 +716,16 @@ export default function TodayPanchangSection() {
                   prev === "nextMuhurat" ? "now" : "nextMuhurat",
                 )
               }
-              className="group mt-5 flex w-full flex-wrap items-center justify-between gap-2 border-t border-[var(--tone-border)]/70 pt-3.5 text-left text-xs transition-colors"
+              className="group mt-5 flex w-full flex-wrap items-center justify-between gap-2 border-t border-(--tone-border)/70 pt-3.5 text-left text-xs transition-colors"
             >
               <span className="inline-flex items-center gap-2 font-semibold text-teal-600 dark:text-teal-400">
                 <span className="h-1.5 w-3 bg-teal-500" />
                 Upcoming Muhurat · {panchang.nextMuhurat.name}
                 {panchang.nextMuhurat.isTomorrow ? " (Tomorrow)" : ""}
               </span>
-              <span className="font-mono font-semibold text-[var(--tone-text)]">
+              <span className="font-mono font-semibold text-(--tone-text)">
                 {panchang.nextMuhurat.time}{" "}
-                <span className="text-[var(--tone-body)]">
+                <span className="text-(--tone-body)">
                   · {panchang.nextMuhurat.countdown}
                 </span>
               </span>
@@ -755,10 +755,10 @@ export default function TodayPanchangSection() {
                   variant="caution"
                 />
               </div>
-              <p className="mt-2.5 font-heading text-2xl font-bold tracking-tight text-[var(--tone-text)] transition-colors group-hover:text-rose-500 sm:text-3xl">
+              <p className="mt-2.5 font-heading text-2xl font-bold tracking-tight text-(--tone-text) transition-colors group-hover:text-rose-500 sm:text-3xl">
                 {panchang.rahuKaal}
               </p>
-              <p className="mt-1 text-xs text-[var(--tone-body)]">
+              <p className="mt-1 text-xs text-(--tone-body)">
                 Caution window for new starts · hover or tap to highlight on arc
               </p>
             </button>
@@ -775,16 +775,16 @@ export default function TodayPanchangSection() {
                   prev === "nextKaal" ? "now" : "nextKaal",
                 )
               }
-              className="group mt-5 flex w-full flex-wrap items-center justify-between gap-2 border-t border-[var(--tone-border)]/70 pt-3.5 text-left text-xs transition-colors"
+              className="group mt-5 flex w-full flex-wrap items-center justify-between gap-2 border-t border-(--tone-border)/70 pt-3.5 text-left text-xs transition-colors"
             >
               <span className="inline-flex items-center gap-2 font-semibold text-amber-600 dark:text-amber-400">
                 <span className="h-1.5 w-3 bg-amber-500" />
                 Upcoming Kaal · {panchang.nextKaal.name}
                 {panchang.nextKaal.isTomorrow ? " (Tomorrow)" : ""}
               </span>
-              <span className="font-mono font-semibold text-[var(--tone-text)]">
+              <span className="font-mono font-semibold text-(--tone-text)">
                 {panchang.nextKaal.time}{" "}
-                <span className="text-[var(--tone-body)]">
+                <span className="text-(--tone-body)">
                   · {panchang.nextKaal.countdown}
                 </span>
               </span>
@@ -793,7 +793,7 @@ export default function TodayPanchangSection() {
         </div>
 
         {/* Coordinates Footer */}
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--tone-border)] pt-5 text-xs text-[var(--tone-body)]">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-(--tone-border) pt-5 text-xs text-(--tone-body)">
           <span className="inline-flex items-center gap-2">
             <Compass className={`h-3.5 w-3.5 ${goldText}`} aria-hidden="true" />
             <span>

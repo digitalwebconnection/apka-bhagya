@@ -4,7 +4,7 @@ import type {
   CityOption,
   MatchingFormState,
   PartnerDetails,
-} from "../types/matching";
+} from "../../kundli-match/types/matching";
 import type { LoveCalculatorInput } from "./loveScore";
 
 const LOVE_TO_MATCHING_KEY = "astro:loveToMatchingHandoff";

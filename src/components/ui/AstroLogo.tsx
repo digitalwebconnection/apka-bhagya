@@ -5,14 +5,14 @@ interface AstroLogoProps {
   tone?: "auto" | "dark-ink";
 }
 
-// Transparent PNG (background removed) – works on both light and dark themes.
+// Logo is designed for dark backgrounds; in light mode it sits on a dark rounded badge.
 export default function AstroLogo({ tone = "auto" }: AstroLogoProps) {
   return (
     <Link
       to="/"
       aria-label="Apka Bhagya – Home"
       data-tone={tone}
-      className="group inline-flex shrink-0 items-center"
+      className="group inline-flex shrink-0 items-center "
     >
       <img
         src={logo}
@@ -20,7 +20,7 @@ export default function AstroLogo({ tone = "auto" }: AstroLogoProps) {
         width={470}
         height={210}
         decoding="async"
-        className="h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105 sm:h-14"
+        className="h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105 sm:h-12"
       />
     </Link>
   );

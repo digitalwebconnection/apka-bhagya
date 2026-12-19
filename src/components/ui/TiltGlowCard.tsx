@@ -236,9 +236,6 @@ export const TiltGlowCard = forwardRef<HTMLElement, TiltGlowCardProps>(
       transition: "transform 420ms cubic-bezier(0.22, 1, 0.36, 1)",
     });
 
-    const spotlight = accentColor
-      ? `radial-gradient(circle at 42% 42%, ${mix(glowColor, 20)}, transparent 62%), radial-gradient(circle at 66% 66%, ${mix(accentColor, 16)}, transparent 60%)`
-      : `radial-gradient(circle, ${mix(glowColor, 18)}, transparent 68%)`;
 
     const edgeLight = accentColor
       ? `radial-gradient(circle at 45% 45%, ${mix(glowColor, 90)}, ${mix(accentColor, 65)} 45%, transparent 70%)`

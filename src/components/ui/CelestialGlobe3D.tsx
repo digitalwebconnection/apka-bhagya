@@ -10,6 +10,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls, Sparkles, Stars } from "@react-three/drei";
 import { useReducedMotion } from "framer-motion";
 import * as THREE from "three";
+import { useInViewport } from "../../lib/devicePerf";
 
 export interface KundliGlobePlanet {
   name: string;
@@ -689,15 +690,19 @@ export default function CelestialGlobe3D({
   className = "h-full w-full",
 }: CelestialGlobe3DProps) {
   const prefersReducedMotion = Boolean(useReducedMotion());
+  const containerRef = useRef<HTMLDivElement>(null);
+  const inView = useInViewport(containerRef, "120px");
 
   return (
     <div
+      ref={containerRef}
       className={`relative w-full cursor-grab active:cursor-grabbing ${className}`.trim()}
       aria-label="Interactive 3D Solar System Universe"
     >
       <UniverseErrorBoundary fallback={<UniverseFallback />}>
         <Canvas
           dpr={[1, 1.5]}
+          frameloop={inView ? "always" : "demand"}
           camera={{ position: [0, 5.4, 11.4], fov: 42 }}
           gl={{ antialias: true, alpha: true }}
         >

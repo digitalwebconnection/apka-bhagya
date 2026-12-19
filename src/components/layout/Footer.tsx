@@ -13,24 +13,23 @@ import { ASTROLOGY_SERVICES } from '../../data/services'
 import { PATHS } from '../../routes/paths'
 import AnimatedThemeToggler from '../ui/AnimatedThemeToggler'
 import AstroLogo from '../ui/AstroLogo'
+import SocialTooltipLinks from '../ui/SocialTooltipLinks'
 
 const QUICK_LINKS = [
   { to: PATHS.home, label: 'Home' },
   { to: PATHS.about, label: 'About' },
-  { to: PATHS.faq, label: 'FAQ' },
-  { to: PATHS.contact, label: 'Contact' },
 ]
 
 const LEGAL_LINKS = [
-  { to: PATHS.faq, label: 'Privacy Policy' },
-  { to: PATHS.faq, label: 'Terms' },
-  { to: PATHS.faq, label: 'Disclaimer' },
+  { to: PATHS.privacyPolicy, label: 'Privacy Policy' },
+  { to: PATHS.terms, label: 'Terms' },
+  { to: PATHS.disclaimer, label: 'Disclaimer' },
 ]
 
 const MANDALA_SPOKES = Array.from({ length: 12 }, (_, i) => i * 30)
 
 const footerLinkClass =
-  'relative inline-block py-0.5 text-sm text-[#6B6455] transition-colors duration-200 hover:text-gold after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-full after:origin-left after:scale-x-0 after:bg-gold after:transition-transform after:duration-200 hover:after:scale-x-100'
+  'relative inline-block py-0.5 text-sm text-(--text-muted) transition-colors duration-200 hover:text-primary-text after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-full after:origin-left after:scale-x-0 after:bg-primary-text after:transition-transform after:duration-200 hover:after:scale-x-100'
 
 export default function Footer() {
   const prefersReducedMotion = useReducedMotion()
@@ -56,28 +55,11 @@ export default function Footer() {
   }
 
   return (
-    <footer className="relative overflow-hidden bg-[#FBF6E9] text-[#14110C]">
-      {/* Soft curved/arc divider for smooth dark-to-light transition */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none w-full overflow-hidden bg-(--tone-bg) leading-none"
-      >
-        <svg
-          viewBox="0 0 1440 48"
-          preserveAspectRatio="none"
-          className="block h-8 w-full sm:h-12"
-        >
-          <path
-            d="M0,48 C360,0 1080,0 1440,48 L1440,48 L0,48 Z"
-            fill="#FBF6E9"
-          />
-        </svg>
-      </div>
-
+    <footer className="relative overflow-hidden bg-(--surface) text-(--text)">
       {/* Thin gold gradient top accent line */}
       <div
         aria-hidden="true"
-        className="h-px w-full bg-linear-to-r from-transparent via-gold to-transparent"
+        className="h-px w-full bg-linear-to-r from-transparent via-primary to-transparent"
       />
 
       {/* Animated circular celestial mandala in background */}
@@ -90,10 +72,10 @@ export default function Footer() {
           className="orbit-ring-spin h-105 w-105 sm:h-135 sm:w-135"
           fill="none"
         >
-          <circle cx="260" cy="260" r="245" stroke="#14110C" strokeWidth="1.2" strokeDasharray="5 7" />
-          <circle cx="260" cy="260" r="205" stroke="var(--color-gold)" strokeWidth="1.4" />
-          <circle cx="260" cy="260" r="155" stroke="#14110C" strokeWidth="1" strokeDasharray="3 5" />
-          <circle cx="260" cy="260" r="95" stroke="var(--color-gold)" strokeWidth="1.2" />
+          <circle cx="260" cy="260" r="245" stroke="var(--text)" strokeWidth="1.2" strokeDasharray="5 7" />
+          <circle cx="260" cy="260" r="205" stroke="var(--primary-text)" strokeWidth="1.4" />
+          <circle cx="260" cy="260" r="155" stroke="var(--text)" strokeWidth="1" strokeDasharray="3 5" />
+          <circle cx="260" cy="260" r="95" stroke="var(--primary-text)" strokeWidth="1.2" />
           {MANDALA_SPOKES.map((deg) => {
             const rad = (deg * Math.PI) / 180
             const x1 = 260 + Math.cos(rad) * 95
@@ -107,14 +89,14 @@ export default function Footer() {
                 y1={y1}
                 x2={x2}
                 y2={y2}
-                stroke="#14110C"
+                stroke="var(--text)"
                 strokeWidth="0.9"
               />
             )
           })}
-          <circle cx="260" cy="15" r="5" fill="var(--color-gold)" />
-          <circle cx="465" cy="260" r="4.5" fill="#14110C" />
-          <circle cx="260" cy="415" r="4" fill="var(--color-gold)" />
+          <circle cx="260" cy="15" r="5" fill="var(--primary-text)" />
+          <circle cx="465" cy="260" r="4.5" fill="var(--text)" />
+          <circle cx="260" cy="415" r="4" fill="var(--primary-text)" />
         </svg>
 
         <svg
@@ -124,33 +106,33 @@ export default function Footer() {
         >
           <polygon
             points="260,75 420,352 100,352"
-            stroke="var(--color-gold)"
+            stroke="var(--primary-text)"
             strokeWidth="1.1"
           />
           <polygon
             points="260,445 100,168 420,168"
-            stroke="#14110C"
+            stroke="var(--text)"
             strokeWidth="1"
           />
-          <circle cx="105" cy="260" r="4.5" fill="var(--color-gold)" />
+          <circle cx="105" cy="260" r="4.5" fill="var(--primary-text)" />
         </svg>
       </div>
 
       <div className="relative mx-auto max-w-7xl px-6 pt-10 pb-12">
         {/* Top CTA strip */}
-        <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-gold/30 bg-[#FFFDF7] px-6 py-5 shadow-xs sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-(--border) bg-(--bg) px-6 py-5 shadow-card sm:flex-row sm:items-center">
           <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold/50 text-gold">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-(--border) text-primary-text">
               <Sparkles className="h-4 w-4" aria-hidden="true" />
             </span>
-            <p className="font-heading text-xl font-bold text-[#14110C] sm:text-2xl">
+            <p className="font-heading text-xl font-bold text-(--text) sm:text-2xl">
               Ready to read your birth chart?
             </p>
           </div>
 
           <Link
             to={PATHS.services.kundli}
-            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-gold px-6 py-2.5 text-sm font-semibold text-[#14110C] shadow-xs transition-colors hover:bg-[#14110C] hover:text-[#FBF6E9]"
+            className="btn-brand inline-flex shrink-0 items-center gap-2 rounded-lg px-6 py-2.5 text-sm font-semibold transition-all"
           >
             <span>Get Kundli</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -168,76 +150,12 @@ export default function Footer() {
             variants={columnVariants}
           >
             <AstroLogo tone="dark-ink" />
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#6B6455]">
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-(--text-muted) mb-13">
               Vedic astrology made simple, clear and accurate.
             </p>
 
             {/* Social icons */}
-            <div className="mt-5 flex items-center gap-2.5">
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Astro on Instagram"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#14110C]/20 text-[#14110C] transition-colors hover:border-gold hover:bg-gold hover:text-[#14110C]"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  className="h-4 w-4"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-                </svg>
-              </a>
-              <a
-                href="https://youtube.com"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Astro on YouTube"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#14110C]/20 text-[#14110C] transition-colors hover:border-gold hover:bg-gold hover:text-[#14110C]"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  className="h-4 w-4"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
-                  <path d="m10 15 5-3-5-3z" />
-                </svg>
-              </a>
-              <a
-                href="https://x.com"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Astro on X"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#14110C]/20 text-[#14110C] transition-colors hover:border-gold hover:bg-gold hover:text-[#14110C]"
-              >
-                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-current" aria-hidden="true">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                </svg>
-              </a>
-              <a
-                href="https://wa.me/919820012345"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Astro on WhatsApp"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#14110C]/20 text-[#14110C] transition-colors hover:border-gold hover:bg-gold hover:text-[#14110C]"
-              >
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              </a>
-            </div>
+            <SocialTooltipLinks />
           </motion.div>
 
           {/* Column 2: Quick Links */}
@@ -248,7 +166,7 @@ export default function Footer() {
             viewport={{ once: true, amount: 0.2 }}
             variants={columnVariants}
           >
-            <h2 className="font-heading text-base font-bold text-[#14110C]">
+            <h2 className="font-heading text-base font-bold text-(--text)">
               Quick Links
             </h2>
             <nav aria-label="Footer quick links" className="mt-4">
@@ -272,7 +190,7 @@ export default function Footer() {
             viewport={{ once: true, amount: 0.2 }}
             variants={columnVariants}
           >
-            <h2 className="font-heading text-base font-bold text-[#14110C]">
+            <h2 className="font-heading text-base font-bold text-(--text)">
               Celestial Tools
             </h2>
             <nav aria-label="Celestial tools" className="mt-4">
@@ -296,25 +214,25 @@ export default function Footer() {
             viewport={{ once: true, amount: 0.2 }}
             variants={columnVariants}
           >
-            <h2 className="font-heading text-base font-bold text-[#14110C]">
+            <h2 className="font-heading text-base font-bold text-(--text)">
               Get in Touch
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#6B6455]">
+            <ul className="mt-4 space-y-2.5 text-sm text-(--text-muted)">
               <li>
                 <a
                   href="mailto:hello@astrostudio.example"
-                  className="inline-flex items-center gap-2 transition-colors hover:text-gold"
+                  className="inline-flex items-center gap-2 transition-colors hover:text-primary-text"
                 >
-                  <Mail className="h-4 w-4 text-gold" aria-hidden="true" />
+                  <Mail className="h-4 w-4 text-primary-text" aria-hidden="true" />
                   <span>hello@astrostudio.example</span>
                 </a>
               </li>
               <li>
                 <a
                   href="tel:+919820012345"
-                  className="inline-flex items-center gap-2 transition-colors hover:text-gold"
+                  className="inline-flex items-center gap-2 transition-colors hover:text-primary-text"
                 >
-                  <Phone className="h-4 w-4 text-gold" aria-hidden="true" />
+                  <Phone className="h-4 w-4 text-primary-text" aria-hidden="true" />
                   <span>+91 98200 12345</span>
                 </a>
               </li>
@@ -323,25 +241,25 @@ export default function Footer() {
                   href="https://wa.me/919820012345"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 transition-colors hover:text-gold"
+                  className="inline-flex items-center gap-2 transition-colors hover:text-primary-text"
                 >
-                  <MessageCircle className="h-4 w-4 text-gold" aria-hidden="true" />
+                  <MessageCircle className="h-4 w-4 text-primary-text" aria-hidden="true" />
                   <span>WhatsApp Consultation</span>
                 </a>
               </li>
             </ul>
 
-            <div className="mt-5 rounded-2xl border border-gold/40 bg-[#FFFDF7] p-4 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#6B6455]">
-                <CalendarDays className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+            <div className="mt-5 rounded-2xl border border-(--border) bg-(--bg) p-4 shadow-card">
+              <div className="flex items-center gap-2 text-xs font-semibold text-(--text-muted)">
+                <CalendarDays className="h-3.5 w-3.5 text-primary-text" aria-hidden="true" />
                 <span>Today&apos;s Tithi</span>
               </div>
-              <p className="mt-1 font-heading text-sm font-bold text-[#14110C]">
+              <p className="mt-1 font-heading text-sm font-bold text-(--text)">
                 Shukla Paksha Ekadashi
               </p>
               <Link
                 to={PATHS.services.kundli}
-                className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#14110C] px-4 py-2 text-xs font-semibold text-[#FBF6E9] transition-colors hover:bg-gold hover:text-[#14110C]"
+                className="btn-brand mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold transition-all"
               >
                 <span>Try your free Kundli</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -351,40 +269,37 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-12 border-t border-gold/25 pt-6">
-          <div className="flex flex-col items-start justify-between gap-4 text-xs text-[#6B6455] lg:flex-row lg:items-center">
-            <p>&copy; 2026 Astro Celestial Studio. All rights reserved.</p>
+        <div className="mt-12 border-t border-(--border) pt-6">
+          <div className="flex flex-col items-start justify-between gap-4 text-xs text-(--text-muted) lg:flex-row lg:items-center">
+            <p>&copy; 2026 Apka Bhagya. All rights reserved.</p>
 
             <div className="flex flex-wrap items-center gap-4">
               <nav aria-label="Legal links" className="flex items-center gap-2">
                 {LEGAL_LINKS.map(({ to, label }, idx) => (
                   <span key={label} className="inline-flex items-center gap-2">
                     {idx > 0 && <span aria-hidden="true">·</span>}
-                    <Link to={to} className="transition-colors hover:text-gold">
+                    <Link to={to} className="transition-colors hover:text-primary-text">
                       {label}
                     </Link>
                   </span>
                 ))}
               </nav>
 
-              <AnimatedThemeToggler
-                size="sm"
-                className="border-[#14110C]/15 bg-[#FFFDF7] text-[#14110C] hover:border-gold hover:bg-gold/15"
-              />
+              <AnimatedThemeToggler size="sm" />
 
               <button
                 type="button"
                 onClick={scrollToTop}
                 aria-label="Back to top"
                 title="Back to top"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold text-[#14110C] shadow-xs transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#14110C] hover:text-gold"
+                className="btn-brand flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-transform duration-200 hover:-translate-y-0.5"
               >
                 <ArrowUp className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
           </div>
 
-          <p className="mt-3 text-[11px] text-[#6B6455]/90">
+          <p className="mt-3 text-[11px] text-(--text-muted)">
             Calculations follow classical Jyotish and Lahiri Ayanamsa principles for personal insight.
           </p>
         </div>

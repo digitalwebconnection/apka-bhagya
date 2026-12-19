@@ -156,9 +156,8 @@ export default function Floating3DParticles({
     };
 
     const tick = () => {
-      if (!s.mounted) return;
-      if (s.paused) {
-        s.rafId = requestAnimationFrame(tick);
+      if (!s.mounted || s.paused) {
+        s.rafId = null;
         return;
       }
       if (s.reducedMotion) {
@@ -166,7 +165,7 @@ export default function Floating3DParticles({
           staticDirty = false;
           staticFrame();
         }
-        s.rafId = requestAnimationFrame(tick);
+        s.rafId = null;
         return;
       }
 
@@ -221,8 +220,19 @@ export default function Floating3DParticles({
       staticDirty = true;
     };
 
+    const syncLoop = () => {
+      if (!s.mounted) return;
+      if (!s.paused && s.rafId === null) {
+        s.rafId = requestAnimationFrame(tick);
+      } else if (s.paused && s.rafId !== null) {
+        cancelAnimationFrame(s.rafId);
+        s.rafId = null;
+      }
+    };
+
     const onVisibilityChange = () => {
       s.paused = document.hidden;
+      syncLoop();
     };
 
     const ro =
@@ -233,7 +243,10 @@ export default function Floating3DParticles({
     if (typeof IntersectionObserver !== "undefined") {
       ioRef.current = new IntersectionObserver(
         ([entry]) => {
-          if (entry) s.paused = document.hidden || !entry.isIntersecting;
+          if (entry) {
+            s.paused = document.hidden || !entry.isIntersecting;
+            syncLoop();
+          }
         },
         { threshold: 0 },
       );

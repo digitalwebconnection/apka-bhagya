@@ -15,15 +15,10 @@ import {
   saveDashaInputToSession,
 } from "./utils/dashaCalculator";
 import type { DashaFormInput } from "./types/dasha.types";
-import DashaResultFaqSection from "./sections/DashaResultFaqSection";
 import DashaSnapshotSection from "./sections/DashaSnapshotSection";
 import DashaSummarySection from "./sections/DashaSummarySection";
-import ExploreMoreToolsSection from "./sections/ExploreMoreToolsSection";
 import FavourableDashaSection from "./sections/FavourableDashaSection";
 import LifeTimelineSection from "./sections/LifeTimelineSection";
-import NextStepsSection from "./sections/NextStepsSection";
-import RecalculateSection from "./sections/RecalculateSection";
-import RemediesSection from "./sections/RemediesSection";
 import SubPeriodsBreakdownSection from "./sections/SubPeriodsBreakdownSection";
 import WhatEachDashaBringsSection from "./sections/WhatEachDashaBringsSection";
 

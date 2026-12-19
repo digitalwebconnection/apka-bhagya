@@ -48,7 +48,7 @@ export default function Navbar() {
       ) {
         setMegaOpen(false);
       }
-    }; 7
+    };
 
 
 
@@ -116,36 +116,36 @@ export default function Navbar() {
       </header>
 
       {/* Top celestial Panchang ribbon (scrolls away naturally above sticky navbar) */}
-      <div className="hidden border-b border-(--tone-border) bg-(--tone-surface) md:block">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-1.5 text-xs text-(--tone-body)">
+      <div className="hidden border-b border-(--border) bg-(--bg) md:block">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-1.5 text-xs text-(--text-muted)">
           <Link
             to={PATHS.services.dailyTithi}
-            className="inline-flex items-center gap-2 font-medium text-(--tone-text) transition-colors hover:text-gold"
+            className="inline-flex items-center gap-2 font-medium text-(--text) transition-colors hover:text-primary-text"
           >
             <span
-              className="inline-flex h-2 w-2 rounded-full bg-gold"
+              className="inline-flex h-2 w-2 rounded-full bg-primary"
               aria-hidden="true"
             />
             <span>Panchang: Shukla Paksha Panchami</span>
-            <span className="text-brown" aria-hidden="true">
+            <span className="text-primary-text" aria-hidden="true">
               ·
             </span>
-            <span className="text-(--tone-body)">Abhijit Muhurat 11:48 AM</span>
+            <span className="text-(--text-muted)">Abhijit Muhurat 11:48 AM</span>
           </Link>
 
           <div className="flex items-center gap-3">
             <Link
               to={PATHS.services.dailyHoroscope}
-              className="font-medium transition-colors hover:text-gold"
+              className="font-medium transition-colors hover:text-primary-text"
             >
               Daily Horoscope
             </Link>
-            <span className="text-gold" aria-hidden="true">
+            <span className="text-primary-text" aria-hidden="true">
               ✦
             </span>
             <Link
               to={PATHS.services.kundliMatch}
-              className="font-medium transition-colors hover:text-gold"
+              className="font-medium transition-colors hover:text-primary-text"
             >
               Kundli Matching
             </Link>
@@ -163,19 +163,19 @@ export default function Navbar() {
           {/* Left: Orbiting constellation emblem + editorial Astro✦ lockup */}
           <AstroLogo />
 
-          {/* Center: Framed pill rail with hover + active sliding pills */}
+          {/* Center: Clean editorial navigation bar with subtle bottom gold underline */}
           <nav
             aria-label="Primary"
             onMouseLeave={() => setHoveredNav(null)}
-            className="rounded-full border border-(--tone-border) bg-(--tone-surface) p-1 shadow-xs"
+            className="flex items-center"
           >
-            <ul className="flex items-center gap-0.5">
+            <ul className="flex items-center gap-1">
               {navItems.map(({ to, label, hasMenu }) => {
                 const active = isRouteActive(to);
                 const isHovered = hoveredNav === to && !active;
-                const linkBase = `relative z-10 inline-flex items-center gap-1 rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${active
-                  ? "text-black font-semibold"
-                  : "text-[var(--tone-body)] hover:text-[var(--tone-text)]"
+                const linkBase = `relative z-10 inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${active
+                  ? "text-(--text) font-semibold"
+                  : "text-(--text-muted) hover:text-(--text)"
                   }`;
 
                 if (hasMenu) {
@@ -208,7 +208,7 @@ export default function Navbar() {
                                   damping: 34,
                                 }
                             }
-                            className="absolute inset-0 -z-20 rounded-full border border-brown/40 bg-(--tone-brown-soft)"
+                            className="absolute inset-0 -z-20 rounded-lg bg-primary/10"
                           />
                         )}
                         {active && (
@@ -223,7 +223,7 @@ export default function Navbar() {
                                   damping: 32,
                                 }
                             }
-                            className="absolute inset-0 -z-10 rounded-full bg-gold shadow-xs"
+                            className="absolute inset-x-2 -bottom-0.5 h-0.5 rounded-xs bg-linear-to-r from-gold to-[#FF8003]"
                           />
                         )}
                         <span>{label}</span>
@@ -255,7 +255,7 @@ export default function Navbar() {
                               ? { duration: 0 }
                               : { type: "spring", stiffness: 420, damping: 34 }
                           }
-                          className="absolute inset-0 -z-20 rounded-full border border-brown/40 bg-(--tone-brown-soft)"
+                          className="absolute inset-0 -z-20 rounded-lg bg-primary/10"
                         />
                       )}
                       {active && (
@@ -266,7 +266,7 @@ export default function Navbar() {
                               ? { duration: 0 }
                               : { type: "spring", stiffness: 400, damping: 32 }
                           }
-                          className="absolute inset-0 -z-10 rounded-full bg-gold shadow-xs"
+                          className="absolute inset-x-2 -bottom-0.5 h-0.5 rounded-xs bg-linear-to-r from-gold to-[#FF8003]"
                         />
                       )}
                       <span>{label}</span>
@@ -277,17 +277,15 @@ export default function Navbar() {
             </ul>
           </nav>
 
-          {/* Right: Night/Day toggle + Gold CTA with sparkle badge */}
+          {/* Right: Night/Day toggle + Editorial Gold CTA */}
           <div className="flex shrink-0 items-center gap-2.5">
             <AnimatedThemeToggler size="md" />
 
             <Link
               to={PATHS.services.kundli}
-              className="group inline-flex items-center gap-2 rounded-full bg-gold py-1.5 pr-4 pl-2 text-sm font-semibold text-black shadow-sm transition-colors hover:bg-brown hover:text-white"
+              className="btn-brand group inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-all"
             >
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-black/10 text-current">
-                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              </span>
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Get Kundli</span>
               <ArrowUpRight
                 className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -305,10 +303,10 @@ export default function Navbar() {
           <MegaMenu isOpen={megaOpen} onClose={() => setMegaOpen(false)} />
         </div>
 
-        {/* Scroll progress gold-brown thread */}
+        {/* Scroll progress gold-saffron thread */}
         <motion.div
           aria-hidden="true"
-          className="h-0.5 origin-left bg-linear-to-r from-gold via-brown to-gold"
+          className="h-0.5 origin-left bg-linear-to-r from-gold via-[#FF8003] to-gold-bright"
           style={{
             scaleX: prefersReducedMotion ? scrollYProgress : smoothProgress,
           }}

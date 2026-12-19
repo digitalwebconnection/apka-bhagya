@@ -1,4 +1,4 @@
-import type { CityOption } from "../types/matching";
+import type { CityOption } from "../../kundli-match/types/matching";
 
 export type { CityOption };
 

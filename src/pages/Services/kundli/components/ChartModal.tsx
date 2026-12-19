@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { X } from "lucide-react";
+import { useLenisLock } from "../../../../lib/lenisRegistry";
 
 interface ChartModalProps {
   open: boolean;
@@ -20,6 +21,7 @@ export default function ChartModal({
   maxWidthClassName = "max-w-xl",
   children,
 }: ChartModalProps) {
+  useLenisLock(open);
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const titleId = useId();
   const openRef = useRef(open);
@@ -88,6 +90,7 @@ export default function ChartModal({
   return (
     <dialog
       ref={dialogRef}
+      data-lenis-prevent
       aria-labelledby={titleId}
       onClose={handleNativeClose}
       {...({ closedby: "any" } as Record<string, string>)}

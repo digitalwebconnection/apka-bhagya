@@ -2,13 +2,12 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   Calendar,
-  Check,
+
   Clock,
-  Download,
+
   Link2,
   MapPin,
-  MessageCircle,
-  Share2,
+
   ShieldAlert,
   ShieldCheck,
   Sparkles,
@@ -16,7 +15,7 @@ import {
 import BlurFade from "../../../../components/ui/BlurFade";
 import DotPattern from "../../../../components/ui/DotPattern";
 import Section from "../../../../components/ui/Section";
-import { getWhatsAppDeepLink, PANDIT_CONFIG } from "../../../../data/pandits";
+
 import { useTheme } from "../../../../hooks/useTheme";
 import CompatibilityScoreboardCard from "../components/CompatibilityScoreboardCard";
 import ResultSynastryStatic from "../components/ResultSynastryStatic";
@@ -162,7 +161,7 @@ export default function ResultHeaderSection({
   const prefersReducedMotion = Boolean(useReducedMotion());
   const [isMobile, setIsMobile] = useState(false);
   const [lowEndOrNoWebGL] = useState(() => detectLowEndOrNoWebGL());
-  const [copiedShare, setCopiedShare] = useState(false);
+  const [] = useState(false);
   const useStaticFallback = prefersReducedMotion || lowEndOrNoWebGL;
 
   useEffect(() => {
@@ -173,33 +172,7 @@ export default function ResultHeaderSection({
     return () => mq.removeEventListener("change", sync);
   }, []);
 
-  const handleDownloadPdf = () => {
-    window.print();
-  };
 
-  const handleShare = async () => {
-    const url = window.location.href;
-    const shareTitle = `${data.boy.name} & ${data.girl.name} Kundli Matching Report`;
-    if (typeof navigator.share === "function") {
-      try {
-        await navigator.share({
-          title: shareTitle,
-          text: `${shareTitle} — ${data.totalScore}/${data.maxScore} Gunas`,
-          url,
-        });
-        return;
-      } catch {
-        // Fall back to clipboard copy if share sheet dismissed/blocked
-      }
-    }
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopiedShare(true);
-      window.setTimeout(() => setCopiedShare(false), 2200);
-    } catch {
-      setCopiedShare(false);
-    }
-  };
 
 
   return (
@@ -400,7 +373,7 @@ export default function ResultHeaderSection({
         <BlurFade delay={0.22} offset={10}>
           <div
             className={`mt-6 flex items-start gap-3 rounded-2xl border px-4 py-3.5 text-sm sm:items-center sm:px-5 ${isNight
-              ? "border-gold/25 bg-gold/[0.06] text-(--tone-text)"
+              ? "border-gold/25 bg-gold/6 text-(--tone-text)"
               : "border-amber-300/70 bg-[#FFFBEB] text-[#1C1510]"
               }`}
           >

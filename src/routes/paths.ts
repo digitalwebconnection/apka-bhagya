@@ -1,8 +1,10 @@
 export const PATHS = {
   home: "/",
   about: "/about",
-  faq: "/faq",
   contact: "/contact",
+  privacyPolicy: "/privacy-policy",
+  terms: "/terms",
+  disclaimer: "/disclaimer",
   services: {
     root: "/services",
     kundli: "/services/kundli",

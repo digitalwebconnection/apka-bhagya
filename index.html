@@ -2,10 +2,11 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="dark light" />
-    <meta name="theme-color" content="#0B0907" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0B0B0F" />
     <script>
       (function () {
         try {
@@ -27,12 +28,12 @@
           if (meta) {
             meta.setAttribute(
               'content',
-              pref === 'auto' ? 'dark light' : isDark ? 'dark' : 'light'
+              pref === 'auto' ? 'light dark' : isDark ? 'dark' : 'light'
             );
           }
           var themeMeta = document.querySelector('meta[name="theme-color"]');
           if (themeMeta) {
-            themeMeta.setAttribute('content', isDark ? '#0B0907' : '#FFFFFF');
+            themeMeta.setAttribute('content', isDark ? '#0B0B0F' : '#FFFBF2');
           }
         } catch (e) {
           document.documentElement.dataset.mode = 'night';
@@ -40,7 +41,7 @@
         }
       })();
     </script>
-    <title>Astro</title>
+    <title>Apka Bhagya — Vedic Astrology, Kundli & Panchang</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

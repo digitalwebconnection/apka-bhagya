@@ -30,10 +30,10 @@ export function applyThemeToDocument(
   const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]')
   if (meta) {
     meta.content =
-      preference === 'auto' ? 'dark light' : isDark ? 'dark' : 'light'
+      preference === 'auto' ? 'light dark' : isDark ? 'dark' : 'light'
   }
   const themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
   if (themeMeta) {
-    themeMeta.content = isDark ? '#0B0907' : '#FFFFFF'
+    themeMeta.content = isDark ? '#0B0B0F' : '#FFFBF2'
   }
 }

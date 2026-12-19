@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
+import { getLenis } from "../lib/lenisRegistry";
 
 function scrollToHashTarget(hash: string): boolean {
   const id = decodeURIComponent(hash.slice(1));
@@ -8,7 +9,12 @@ function scrollToHashTarget(hash: string): boolean {
   const target = document.getElementById(id);
   if (!target) return false;
 
-  target.scrollIntoView({ behavior: "instant" });
+  const lenis = getLenis();
+  if (lenis) {
+    lenis.scrollTo(target, { immediate: true });
+  } else {
+    target.scrollIntoView({ behavior: "instant" });
+  }
   return true;
 }
 
@@ -35,6 +41,10 @@ export default function ScrollToTop() {
       return;
     }
 
+    const lenis = getLenis();
+    if (lenis) {
+      lenis.scrollTo(0, { immediate: true });
+    }
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
 
     // If a lazy-loaded route is still resolving Suspense, scroll to the #hash target

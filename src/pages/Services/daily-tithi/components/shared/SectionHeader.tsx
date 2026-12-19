@@ -49,48 +49,45 @@ export default function SectionHeader({
   rightSlot,
 }: SectionHeaderProps) {
   return (
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-      <div className="flex min-w-0 items-start gap-3.5">
-        <span
-          className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border shadow-2xs ${
-            isNight
-              ? TONE_NIGHT_BADGE_CLASSES[tone]
-              : TONE_BADGE_CLASSES[tone]
-          }`}
-        >
-          <Icon className="h-5 w-5" aria-hidden="true" />
-        </span>
-        <div className="min-w-0 flex-1">
-          {eyebrow && (
-            <p
-              className={`text-xs font-semibold tracking-[0.14em] uppercase ${
-                isNight ? EYEBROW_NIGHT_CLASSES[tone] : EYEBROW_CLASSES[tone]
-              }`}
-            >
-              {eyebrow}
-            </p>
-          )}
-          <h2
-            id={id}
-            className={`font-heading text-2xl font-bold tracking-tight sm:text-[1.65rem] ${
-              isNight ? "text-[#FAF7F2]" : "text-[#1E1510]"
+    <div className="flex flex-col items-center gap-3 text-center">
+      <span
+        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border shadow-2xs ${
+          isNight ? TONE_NIGHT_BADGE_CLASSES[tone] : TONE_BADGE_CLASSES[tone]
+        }`}
+      >
+        <Icon className="h-5 w-5" aria-hidden="true" />
+      </span>
+
+      <div className="mx-auto max-w-2xl">
+        {eyebrow && (
+          <p
+            className={`text-xs font-semibold tracking-[0.14em] uppercase ${
+              isNight ? EYEBROW_NIGHT_CLASSES[tone] : EYEBROW_CLASSES[tone]
             }`}
           >
-            {title}
-          </h2>
-          {subtitle && (
-            <p
-              className={`mt-1 text-sm leading-relaxed sm:text-[15px] ${
-                isNight ? "text-muted-dark" : "text-[#4A3B31]"
-              }`}
-            >
-              {subtitle}
-            </p>
-          )}
-        </div>
+            {eyebrow}
+          </p>
+        )}
+        <h2
+          id={id}
+          className={`mt-1 font-heading text-2xl font-bold tracking-tight sm:text-[1.75rem] ${
+            isNight ? "text-[#FAF7F2]" : "text-[#1E1510]"
+          }`}
+        >
+          {title}
+        </h2>
+        {subtitle && (
+          <p
+            className={`mt-1.5 text-sm leading-relaxed sm:text-[15px] ${
+              isNight ? "text-muted-dark" : "text-[#4A3B31]"
+            }`}
+          >
+            {subtitle}
+          </p>
+        )}
       </div>
 
-      {rightSlot && <div className="shrink-0">{rightSlot}</div>}
+      {rightSlot && <div className="mt-1 shrink-0">{rightSlot}</div>}
     </div>
   );
 }

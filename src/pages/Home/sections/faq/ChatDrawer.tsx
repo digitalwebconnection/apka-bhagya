@@ -7,6 +7,7 @@ import {
   type PointerEvent,
 } from "react";
 import { ExternalLink, Send, X } from "lucide-react";
+import { useLenisLock } from "../../../../lib/lenisRegistry";
 import {
   getWhatsAppDeepLink,
   PANDIT_CONFIG,
@@ -35,6 +36,7 @@ function nowTimeLabel(): string {
 }
 
 export default function ChatDrawer({ open, pandit, onClose }: ChatDrawerProps) {
+  useLenisLock(open);
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const pressedOutsideRef = useRef(false);
   const replyTimerRef = useRef<number | null>(null);
@@ -136,23 +138,24 @@ export default function ChatDrawer({ open, pandit, onClose }: ChatDrawerProps) {
   return (
     <dialog
       ref={dialogRef}
+      data-lenis-prevent
       aria-labelledby={titleId}
       onClose={onClose}
       onPointerDown={handlePointerDown}
       onPointerUp={handlePointerUp}
-      className="m-0 ml-auto h-dvh max-h-dvh w-full max-w-md border-l border-[var(--tone-border)] bg-[var(--tone-card)] p-0 text-[var(--tone-text)] shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-xs open:flex open:flex-col"
+      className="m-0 ml-auto h-dvh max-h-dvh w-full max-w-md border-l border-(--tone-border) bg-(--tone-card) p-0 text-(--tone-text) shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-xs open:flex open:flex-col"
     >
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-[var(--tone-border)] bg-[var(--tone-surface)] px-5 py-4">
+      <div className="flex items-center justify-between border-b border-(--tone-border) bg-(--tone-surface) px-5 py-4">
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#FACC15]/50 bg-[#FACC15]/15 font-heading text-sm font-bold text-[#CA8A04] dark:text-[#FACC15]">
             {activeInitials}
           </div>
           <div>
-            <h1 id={titleId} className="font-heading text-base font-bold text-[var(--tone-text)]">
+            <h1 id={titleId} className="font-heading text-base font-bold text-(--tone-text)">
               {activeName}
             </h1>
-            <p className="text-xs text-[var(--tone-body)]">
+            <p className="text-xs text-(--tone-body)">
               {pandit?.role ?? "Vedic Astrology Guidance"}
             </p>
           </div>
@@ -162,7 +165,7 @@ export default function ChatDrawer({ open, pandit, onClose }: ChatDrawerProps) {
           type="button"
           onClick={onClose}
           aria-label="Close chat drawer"
-          className="rounded-full p-2 text-[var(--tone-body)] transition-colors hover:bg-[var(--tone-border)]/40 hover:text-[var(--tone-text)]"
+          className="rounded-full p-2 text-(--tone-body) transition-colors hover:bg-(--tone-border)/40 hover:text-(--tone-text)"
         >
           <X className="h-5 w-5" aria-hidden="true" />
         </button>
@@ -180,19 +183,17 @@ export default function ChatDrawer({ open, pandit, onClose }: ChatDrawerProps) {
             className={`flex ${msg.sender === "user" ? "justify-end" : "justify-start"}`}
           >
             <div
-              className={`max-w-[85%] rounded-2xl px-4 py-2.5 ${
-                msg.sender === "user"
-                  ? "rounded-br-sm bg-[#FACC15] font-medium text-[#1C1510]"
-                  : "rounded-bl-sm border border-[var(--tone-border)] bg-[var(--tone-surface)] text-[var(--tone-text)]"
-              }`}
+              className={`max-w-[85%] rounded-2xl px-4 py-2.5 ${msg.sender === "user"
+                  ? "rounded-br-sm bg-[#FACC15] font-medium text-ink-light"
+                  : "rounded-bl-sm border border-(--tone-border) bg-(--tone-surface) text-(--tone-text)"
+                }`}
             >
               <p className="leading-relaxed">{msg.text}</p>
               <span
-                className={`mt-1 block text-[10px] ${
-                  msg.sender === "user"
-                    ? "text-right text-[#1C1510]/70"
-                    : "text-[var(--tone-body)]"
-                }`}
+                className={`mt-1 block text-[10px] ${msg.sender === "user"
+                    ? "text-right text-ink-light/70"
+                    : "text-(--tone-body)"
+                  }`}
               >
                 {msg.time}
               </span>
@@ -201,8 +202,8 @@ export default function ChatDrawer({ open, pandit, onClose }: ChatDrawerProps) {
         ))}
 
         {isTyping && (
-          <div className="flex items-center gap-2 text-xs text-[var(--tone-body)]">
-            <span className="rounded-md border border-[var(--tone-border)] bg-[var(--tone-surface)] px-2.5 py-1">
+          <div className="flex items-center gap-2 text-xs text-(--tone-body)">
+            <span className="rounded-md border border-(--tone-border) bg-(--tone-surface) px-2.5 py-1">
               {activeName} is typing...
             </span>
           </div>
@@ -210,7 +211,7 @@ export default function ChatDrawer({ open, pandit, onClose }: ChatDrawerProps) {
       </div>
 
       {/* WhatsApp fallback + Composer */}
-      <div className="border-t border-[var(--tone-border)] bg-[var(--tone-surface)] p-4">
+      <div className="border-t border-(--tone-border) bg-(--tone-surface) p-4">
         <a
           href={whatsappUrl}
           target="_blank"
@@ -232,12 +233,12 @@ export default function ChatDrawer({ open, pandit, onClose }: ChatDrawerProps) {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask about Kundli, marriage, career..."
-            className="flex-1 rounded-full border border-[var(--tone-border)] bg-[var(--tone-card)] px-4 py-2.5 text-sm text-[var(--tone-text)] placeholder:text-[var(--tone-body)]/70"
+            className="flex-1 rounded-full border border-(--tone-border) bg-(--tone-card) px-4 py-2.5 text-sm text-(--tone-text) placeholder:text-(--tone-body)/70"
           />
           <button
             type="submit"
             aria-label="Send message"
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FACC15] text-[#1C1510] transition-colors hover:bg-[#EAB308]"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FACC15] text-ink-light transition-colors hover:bg-[#EAB308]"
           >
             <Send className="h-4 w-4" aria-hidden="true" />
           </button>

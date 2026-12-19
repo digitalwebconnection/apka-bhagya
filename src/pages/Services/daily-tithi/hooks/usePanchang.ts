@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   DEFAULT_CITY,
-  DEFAULT_DATE_ISO,
   buildPanchangForQuery,
   toUtcDate,
 } from "../data/panchang.mock";
@@ -28,13 +27,22 @@ function addDaysIso(dateIso: string, deltaDays: number): string {
   return `${y}-${m}-${day}`;
 }
 
+function getTodayIso(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
 export function usePanchang() {
+  const [initialDateIso] = useState<string>(getTodayIso);
   const [selectedCity, setSelectedCity] = useState<PanchangCity>(DEFAULT_CITY);
   const [selectedDateIso, setSelectedDateIso] =
-    useState<string>(DEFAULT_DATE_ISO);
+    useState<string>(initialDateIso);
   const [appliedCity, setAppliedCity] = useState<PanchangCity>(DEFAULT_CITY);
   const [appliedDateIso, setAppliedDateIso] =
-    useState<string>(DEFAULT_DATE_ISO);
+    useState<string>(initialDateIso);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [ghatiMode, setGhatiMode] = useState<GhatiMode>("60");
   const [muhurtaPeriod, setMuhurtaPeriod] = useState<MuhurtaPeriod>("day");

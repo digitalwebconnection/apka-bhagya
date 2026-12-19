@@ -1,5 +1,6 @@
-import type { CSSProperties, HTMLAttributes } from "react";
+import { useRef, type CSSProperties, type HTMLAttributes } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { useInViewport } from "../../lib/devicePerf";
 
 export interface LightRaysProps extends HTMLAttributes<HTMLDivElement> {
   count?: number;
@@ -59,13 +60,17 @@ export default function LightRays({
   ...props
 }: LightRaysProps) {
   const prefersReducedMotion = Boolean(useReducedMotion());
+  const hostRef = useRef<HTMLDivElement>(null);
+  const inView = useInViewport(hostRef, "100px");
   const cycleDuration = Math.max(speed, 0.5);
-  const rays = prefersReducedMotion
-    ? []
-    : buildDeterministicRays(count, cycleDuration);
+  const rays =
+    prefersReducedMotion || !inView
+      ? []
+      : buildDeterministicRays(count, cycleDuration);
 
   return (
     <div
+      ref={hostRef}
       aria-hidden="true"
       className={`pointer-events-none absolute inset-0 isolate overflow-hidden rounded-[inherit] ${className}`.trim()}
       style={

@@ -977,7 +977,7 @@ export default function HeroAstroScene({
       ref={wrapperRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="relative h-[400px] w-full sm:h-[480px] lg:h-[560px]"
+      className="relative h-100 w-full sm:h-120 lg:h-140"
     >
       <Canvas
         dpr={isMobile ? [1, 1.25] : [1, 1.5]}

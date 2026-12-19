@@ -256,7 +256,7 @@ export default function HoroscopeHero3DScene({
 
   return (
     <Canvas
-      dpr={[1, 2]}
+      dpr={[1, 1.5]}
       camera={{ position: [0, 0.1, 4.6], fov: 40 }}
       gl={{
         alpha: true,
