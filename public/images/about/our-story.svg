@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFB002" stop-opacity="0.24"/>
+      <stop offset="65%" stop-color="#FF8003" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#FFB002" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFC122"/>
+      <stop offset="100%" stop-color="#B36B00"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" rx="28" fill="#14110C"/>
+  <circle cx="320" cy="240" r="210" fill="url(#bgGlow)"/>
+  <circle cx="320" cy="240" r="172" stroke="url(#goldStroke)" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.65"/>
+  <circle cx="320" cy="240" r="126" stroke="#FFB002" stroke-width="1.5" opacity="0.75"/>
+  <!-- North Indian Kundli diamond -->
+  <rect x="210" y="130" width="220" height="220" rx="8" stroke="#FFC122" stroke-width="2" fill="#1A1408" fill-opacity="0.75"/>
+  <line x1="210" y1="130" x2="430" y2="350" stroke="#FFB002" stroke-width="1.4" opacity="0.7"/>
+  <line x1="430" y1="130" x2="210" y2="350" stroke="#FFB002" stroke-width="1.4" opacity="0.7"/>
+  <polygon points="320,130 430,240 320,350 210,240" stroke="#FFC122" stroke-width="1.6" fill="none" opacity="0.85"/>
+  <!-- Center Om / Sun emblem -->
+  <circle cx="320" cy="240" r="28" fill="#FFB002" fill-opacity="0.16" stroke="#FFC122" stroke-width="1.5"/>
+  <circle cx="320" cy="240" r="8" fill="#FFC122"/>
+  <!-- Corner star nodes -->
+  <circle cx="210" cy="130" r="5" fill="#FFC122"/>
+  <circle cx="430" cy="130" r="5" fill="#FFC122"/>
+  <circle cx="430" cy="350" r="5" fill="#FFC122"/>
+  <circle cx="210" cy="350" r="5" fill="#FFC122"/>
+  <circle cx="320" cy="68" r="4" fill="#FFB002" opacity="0.8"/>
+  <circle cx="492" cy="240" r="4" fill="#FFB002" opacity="0.8"/>
+  <circle cx="320" cy="412" r="4" fill="#FFB002" opacity="0.8"/>
+  <circle cx="148" cy="240" r="4" fill="#FFB002" opacity="0.8"/>
+</svg>

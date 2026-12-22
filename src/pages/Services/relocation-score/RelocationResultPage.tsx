@@ -25,7 +25,7 @@ export default function RelocationResultPage() {
 
   useEffect(() => {
     const prev = document.title;
-    document.title = "Relocation Score Result | Apkabhagya";
+    document.title = "Relocation Score Result | Apka Bhagya";
     window.scrollTo(0, 0);
     return () => {
       document.title = prev;

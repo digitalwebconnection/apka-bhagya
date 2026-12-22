@@ -1,4 +1,4 @@
-import { memo, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useMemo, useRef, useState } from "react";
 import { AlertCircle, Table2 } from "lucide-react";
 import { useTheme } from "../../../../hooks/useTheme";
 import ChartSvg from "./ChartSvg";
@@ -49,15 +49,15 @@ function KundliChartInner({
   const svgRef = useRef<SVGSVGElement | null>(null);
 
   const [chartStyle, setChartStyle] = useState<ExtendedChartStyle>(style);
+  const [prevStyle, setPrevStyle] = useState<ExtendedChartStyle>(style);
+  if (prevStyle !== style) {
+    setPrevStyle(style);
+    setChartStyle(style);
+  }
   const [hoveredHouse, setHoveredHouse] = useState<ChartHouseData | null>(null);
   const [internalSelected, setInternalSelected] =
     useState<ChartHouseData | null>(null);
   const [tableOpen, setTableOpen] = useState(showPlanetTable);
-
-
-  useEffect(() => {
-    setChartStyle(style);
-  }, [style]);
 
   const maxWidthClass =
     size === "sm"

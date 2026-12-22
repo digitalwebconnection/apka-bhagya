@@ -53,7 +53,7 @@ export default function DateTimePlaceFields({
   const [query, setQuery] = useState(value.place?.displayName ?? "");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
-  const today = new Date().toISOString().slice(0, 10);
+  const [today] = useState(() => new Date().toISOString().slice(0, 10));
 
   const matches = useMemo(() => {
     const q = query.trim().toLowerCase();

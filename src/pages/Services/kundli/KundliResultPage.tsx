@@ -79,8 +79,8 @@ export default function KundliResultPage() {
   useEffect(() => {
     const prevTitle = document.title;
     document.title = formInput
-      ? `${formInput.name}'s Kundli | apkabhagya`
-      : "Kundli Report | apkabhagya";
+      ? `${formInput.name}'s Kundli | Apka Bhagya`
+      : "Kundli Report | Apka Bhagya";
 
     let robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
     const prevRobots = robots?.content ?? "index,follow";
@@ -97,11 +97,14 @@ export default function KundliResultPage() {
     };
   }, [formInput]);
 
-  if (!formInput) {
+  const kundliData = useMemo(
+    () => (formInput ? getMockKundli(formInput) : null),
+    [formInput],
+  );
+
+  if (!formInput || !kundliData) {
     return <Navigate to={PATHS.services.kundli} replace />;
   }
-
-  const kundliData = useMemo(() => getMockKundli(formInput), [formInput]);
 
   const handleEdit = () => {
     navigate(PATHS.services.kundli, { state: { editInput: formInput } });
@@ -116,7 +119,7 @@ export default function KundliResultPage() {
   };
 
   return (
-    <main className="min-h-screen overflow-x-clip bg-(--tone-bg)">
+    <div className="min-h-screen overflow-x-clip bg-(--tone-bg)">
       <div className="sr-only" aria-live="polite">
         {announcement}
       </div>
@@ -130,7 +133,7 @@ export default function KundliResultPage() {
       <TabBar tabs={tabs} activeTab={activeTab} onSelect={setActiveTab} />
 
       <Section surface="base" className="py-8 sm:py-10">
-        <div className="mx-auto min-h-[520px] max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto min-h-130 max-w-7xl px-4 sm:px-6 lg:px-8">
           {simulateError ? (
             <div
               role="alert"
@@ -149,7 +152,7 @@ export default function KundliResultPage() {
               <button
                 type="button"
                 onClick={handleRetry}
-                className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-gold px-5 py-2 text-sm font-semibold text-black"
+                className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-gold px-5 py-2 text-sm font-semibold text-black"
               >
                 <RotateCcw className="h-4 w-4" aria-hidden="true" />
                 <span>Retry</span>
@@ -214,6 +217,6 @@ export default function KundliResultPage() {
           )}
         </div>
       </Section>
-    </main>
+    </div>
   );
 }

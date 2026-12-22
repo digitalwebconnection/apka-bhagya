@@ -86,7 +86,7 @@ export default function LoveReportPage() {
   useEffect(() => {
     if (!report) return;
     const prevTitle = document.title;
-    document.title = `${report.input.yourName} & ${report.input.partnerName} — ${report.score}% Love Score | Apkabhagya`;
+    document.title = `${report.input.yourName} & ${report.input.partnerName} — ${report.score}% Love Score | Apka Bhagya`;
     window.scrollTo({ top: 0, behavior: "auto" });
     return () => {
       document.title = prevTitle;
@@ -111,7 +111,7 @@ export default function LoveReportPage() {
   };
 
   return (
-    <main>
+    <div>
       <Section
         surface="base"
         className="relative overflow-hidden pt-28 pb-28 sm:pt-12 sm:pb-14"
@@ -159,6 +159,6 @@ export default function LoveReportPage() {
           </button>
         </div>
       </Section>
-    </main>
+    </div>
   );
 }

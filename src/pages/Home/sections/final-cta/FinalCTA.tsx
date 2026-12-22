@@ -95,7 +95,27 @@ const ZODIAC_WHEEL_GLYPHS = [
   "♉︎",
 ];
 
-export default function FinalCTA() {
+export interface FinalCTAProps {
+  headlinePrefix?: string;
+  headlineAccent?: string;
+  description?: string;
+  primaryCtaLabel?: string;
+  primaryCtaTo?: string;
+  secondaryCtaLabel?: string;
+  secondaryCtaTo?: string;
+  showIntentTabs?: boolean;
+}
+
+export default function FinalCTA({
+  headlinePrefix,
+  headlineAccent,
+  description,
+  primaryCtaLabel,
+  primaryCtaTo,
+  secondaryCtaLabel,
+  secondaryCtaTo,
+  showIntentTabs = true,
+}: FinalCTAProps = {}) {
   const { isNight } = useTheme();
   const prefersReducedMotion = useReducedMotion();
   const [selectedIntentId, setSelectedIntentId] = useState<IntentId>("kundli");
@@ -103,6 +123,10 @@ export default function FinalCTA() {
 
   const activeIntent =
     INTENTS.find((item) => item.id === selectedIntentId) ?? INTENTS[0];
+  const resolvedPrimaryLabel = primaryCtaLabel ?? activeIntent.ctaLabel;
+  const resolvedPrimaryTo = primaryCtaTo ?? activeIntent.to;
+  const resolvedSecondaryLabel = secondaryCtaLabel ?? "Book a Session";
+  const resolvedSecondaryTo = secondaryCtaTo ?? PATHS.about;
 
   return (
     <Section
@@ -171,66 +195,89 @@ export default function FinalCTA() {
             </div>
 
             <h2 className="mt-5 font-heading text-3xl font-bold tracking-tight text-(--text) sm:text-5xl lg:leading-[1.08]">
-              Ready to Explore Your{" "}
+              {headlinePrefix ?? "Ready to Explore Your "}
               <span className="block text-primary-text">
-                Birth{" "}
-                <span className="relative inline-block">
-                  <span>Chart?</span>
-                  <svg
-                    viewBox="0 0 180 16"
-                    preserveAspectRatio="none"
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -bottom-1.5 left-0 h-3 w-full text-primary"
-                  >
-                    <path
-                      d="M3 10C48 3 125 2 177 11"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="3.5"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </span>
+                {headlineAccent ? (
+                  <span className="relative inline-block">
+                    <span>{headlineAccent}</span>
+                    <svg
+                      viewBox="0 0 180 16"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -bottom-1.5 left-0 h-3 w-full text-primary"
+                    >
+                      <path
+                        d="M3 10C48 3 125 2 177 11"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="3.5"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                  </span>
+                ) : (
+                  <>
+                    Birth{" "}
+                    <span className="relative inline-block">
+                      <span>Chart?</span>
+                      <svg
+                        viewBox="0 0 180 16"
+                        preserveAspectRatio="none"
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -bottom-1.5 left-0 h-3 w-full text-primary"
+                      >
+                        <path
+                          d="M3 10C48 3 125 2 177 11"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="3.5"
+                          strokeLinecap="round"
+                        />
+                      </svg>
+                    </span>
+                  </>
+                )}
               </span>
             </h2>
 
             <p className="mt-5 max-w-xl text-base leading-relaxed text-(--text-muted)">
-              Choose what you want to uncover today—watch the glassy celestial
-              yantra align with your Vedic house and launch straight into your
-              reading.
+              {description ??
+                "Choose what you want to uncover today—watch the glassy celestial yantra align with your Vedic house and launch straight into your reading."}
             </p>
 
             {/* Interactive Intent Tabs */}
-            <div className="mt-6 flex flex-wrap gap-2">
-              {INTENTS.map((intent) => {
-                const active = intent.id === selectedIntentId;
-                const IntentIcon = intent.icon;
-                return (
-                  <button
-                    key={intent.id}
-                    type="button"
-                    onClick={() => setSelectedIntentId(intent.id)}
-                    aria-pressed={active}
-                    className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-all ${
-                      active
-                        ? "border-primary bg-linear-to-r from-gold to-gold-dark text-black shadow-card"
-                        : "border-(--border) bg-(--surface)/95 text-(--text-muted) hover:border-primary/60 hover:text-(--text)"
-                    }`}
-                  >
-                    <IntentIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{intent.label}</span>
-                  </button>
-                );
-              })}
-            </div>
+            {showIntentTabs && (
+              <div className="mt-6 flex flex-wrap gap-2">
+                {INTENTS.map((intent) => {
+                  const active = intent.id === selectedIntentId;
+                  const IntentIcon = intent.icon;
+                  return (
+                    <button
+                      key={intent.id}
+                      type="button"
+                      onClick={() => setSelectedIntentId(intent.id)}
+                      aria-pressed={active}
+                      className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-all ${
+                        active
+                          ? "border-primary bg-linear-to-r from-gold to-gold-dark text-black shadow-card"
+                          : "border-(--border) bg-(--surface)/95 text-(--text-muted) hover:border-primary/60 hover:text-(--text)"
+                      }`}
+                    >
+                      <IntentIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{intent.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
 
             {/* Primary & Secondary CTAs */}
             <div className="mt-7 flex flex-wrap items-center gap-3.5">
               <Link
-                to={activeIntent.to}
+                to={resolvedPrimaryTo}
                 className="btn-brand group inline-flex items-center gap-2.5 rounded-lg px-5 py-3 text-sm font-semibold transition-all"
               >
-                <span>{activeIntent.ctaLabel}</span>
+                <span>{resolvedPrimaryLabel}</span>
                 <ArrowRight
                   className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
                   aria-hidden="true"
@@ -238,14 +285,14 @@ export default function FinalCTA() {
               </Link>
 
               <Link
-                to={PATHS.about}
+                to={resolvedSecondaryTo}
                 className="inline-flex items-center gap-2 rounded-lg border border-(--border) bg-(--surface)/95 px-5 py-3 text-sm font-semibold text-(--text) transition-colors hover:border-primary hover:text-primary-text"
               >
                 <CalendarDays
                   className="h-4 w-4 text-primary-text"
                   aria-hidden="true"
                 />
-                <span>Book a Session</span>
+                <span>{resolvedSecondaryLabel}</span>
               </Link>
             </div>
 

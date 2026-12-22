@@ -5,7 +5,7 @@ import PartnerDetailsFormSection from "./sections/PartnerDetailsFormSection";
 export default function KundliMatchingPage() {
   useEffect(() => {
     const prevTitle = document.title;
-    document.title = "Kundli Matching Online — 36 Guna Milan | Apkabhagya";
+    document.title = "Kundli Matching Online — 36 Guna Milan | Apka Bhagya";
 
     const setMeta = (name: string, content: string) => {
       let el = document.querySelector<HTMLMetaElement>(`meta[name="${name}"]`);

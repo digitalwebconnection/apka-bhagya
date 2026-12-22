@@ -434,9 +434,12 @@ export default function KundliHeroFormSection() {
     ).slice(0, 8);
   }, [placeQuery]);
 
-  useEffect(() => {
+  const [todayDate] = useState(() => new Date());
+  const [prevPlaceQuery, setPrevPlaceQuery] = useState(placeQuery);
+  if (prevPlaceQuery !== placeQuery) {
+    setPrevPlaceQuery(placeQuery);
     setActiveCityIdx(-1);
-  }, [placeQuery]);
+  }
 
   const selectCity = (city: CityOption) => {
     updateField("place", city);
@@ -955,7 +958,7 @@ export default function KundliHeroFormSection() {
                               required
                               captionLayout="dropdown"
                               startMonth={new Date(1900, 0)}
-                              endMonth={new Date()}
+                              endMonth={todayDate}
                               month={calendarMonth}
                               onMonthChange={setCalendarMonth}
                               selected={selectedDate}
@@ -965,7 +968,7 @@ export default function KundliHeroFormSection() {
                                   handleCalendarSelect(day);
                                 }
                               }}
-                              disabled={{ after: new Date() }}
+                              disabled={{ after: todayDate }}
                               classNames={{
                                 root: "rdp-root w-full select-none text-sm text-[#FAF7F2]",
                                 dropdown:
@@ -1117,8 +1120,8 @@ export default function KundliHeroFormSection() {
                                 <div className="mb-1.5 text-center text-[11px] font-medium text-[#B8ADA0]">
                                   Hour
                                 </div>
-                                <div className="max-h-52 space-y-1 overflow-y-auto pr-0.5 [scrollbar-color:#2E2419_transparent] [scrollbar-width:thin]">
-                                  {HOURS.map((h) => {
+                                <div className="max-h-52 space-y-1 overflow-y-auto pr-0.5 [scrollbar-color:#2E2419_transparent] scrollbar-thin">
+                                  {HOURS.map((h) => { 
                                     const active =
                                       form.hour.padStart(2, "0") === h;
                                     return (
@@ -1149,7 +1152,7 @@ export default function KundliHeroFormSection() {
                                 <div className="mb-1.5 text-center text-[11px] font-medium text-[#B8ADA0]">
                                   Min
                                 </div>
-                                <div className="max-h-52 space-y-1 overflow-y-auto pr-0.5 [scrollbar-color:#2E2419_transparent] [scrollbar-width:thin]">
+                                <div className="max-h-52 space-y-1 overflow-y-auto pr-0.5 [scrollbar-color:#2E2419_transparent] scrollbar-thin">
                                   {MINUTES.map((min) => {
                                     const active =
                                       form.minute.padStart(2, "0") === min;

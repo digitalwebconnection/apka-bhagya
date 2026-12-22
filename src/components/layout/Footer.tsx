@@ -10,6 +10,7 @@ import {
   Sparkles,
 } from 'lucide-react'
 import { ASTROLOGY_SERVICES } from '../../data/services'
+import { CONTACT_INFO } from '../../config/site'
 import { PATHS } from '../../routes/paths'
 import AnimatedThemeToggler from '../ui/AnimatedThemeToggler'
 import AstroLogo from '../ui/AstroLogo'
@@ -220,25 +221,25 @@ export default function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm text-(--text-muted)">
               <li>
                 <a
-                  href="mailto:hello@astrostudio.example"
+                  href={`mailto:${CONTACT_INFO.email}`}
                   className="inline-flex items-center gap-2 transition-colors hover:text-primary-text"
                 >
                   <Mail className="h-4 w-4 text-primary-text" aria-hidden="true" />
-                  <span>hello@astrostudio.example</span>
+                  <span>{CONTACT_INFO.email}</span>
                 </a>
               </li>
               <li>
                 <a
-                  href="tel:+919820012345"
+                  href={CONTACT_INFO.phoneHref}
                   className="inline-flex items-center gap-2 transition-colors hover:text-primary-text"
                 >
                   <Phone className="h-4 w-4 text-primary-text" aria-hidden="true" />
-                  <span>+91 98200 12345</span>
+                  <span>{CONTACT_INFO.phoneDisplay}</span>
                 </a>
               </li>
               <li>
                 <a
-                  href="https://wa.me/919820012345"
+                  href={CONTACT_INFO.whatsappHref}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-2 transition-colors hover:text-primary-text"

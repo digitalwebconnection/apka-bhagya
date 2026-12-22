@@ -1,4 +1,4 @@
-import { useEffect, useRef, type RefObject } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 
 const SECTION_NAV_ITEMS = [
   { id: "panchang-details", label: "Details" },
@@ -17,6 +17,27 @@ interface SectionSubnavProps {
  */
 export default function SectionSubnav({ contentRootRef }: SectionSubnavProps) {
   const subnavRef = useRef<HTMLElement | null>(null);
+  const sentinelRef = useRef<HTMLDivElement | null>(null);
+  const [isStuck, setIsStuck] = useState(false);
+
+  useEffect(() => {
+    const sentinel = sentinelRef.current;
+    if (!sentinel || typeof IntersectionObserver === "undefined") {
+      return undefined;
+    }
+
+    const stickyObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (entry) {
+          setIsStuck(!entry.isIntersecting && entry.boundingClientRect.top < 120);
+        }
+      },
+      { threshold: 0 },
+    );
+
+    stickyObserver.observe(sentinel);
+    return () => stickyObserver.disconnect();
+  }, []);
 
   useEffect(() => {
     const navEl = subnavRef.current;
@@ -79,7 +100,13 @@ export default function SectionSubnav({ contentRootRef }: SectionSubnavProps) {
   }, [contentRootRef]);
 
   return (
-    <div className="panchang-subnav-shell">
+    <>
+      <div
+        ref={sentinelRef}
+        aria-hidden="true"
+        className="pointer-events-none h-px w-full"
+      />
+      <div className={`panchang-subnav-shell ${isStuck ? "is-stuck" : ""}`}>
       <div className="panchang-subnav-inner">
         <nav
           ref={subnavRef}
@@ -102,5 +129,6 @@ export default function SectionSubnav({ contentRootRef }: SectionSubnavProps) {
         </nav>
       </div>
     </div>
+    </>
   );
 }

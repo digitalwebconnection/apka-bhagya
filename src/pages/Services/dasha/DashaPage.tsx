@@ -6,17 +6,17 @@ import HowToKnowMahadashaSection from "./sections/HowToKnowMahadashaSection";
 export default function DashaCalculatorPage() {
   useEffect(() => {
     const prevTitle = document.title;
-    document.title = "Vimshottari Dasha Calculator Online | Apkabhagya";
+    document.title = "Vimshottari Dasha Calculator Online | Apka Bhagya";
     return () => {
       document.title = prevTitle;
     };
   }, []);
 
   return (
-    <main>
+    <div>
       <DashaHeroSection />
       <FindRunningDashaSection />
       <HowToKnowMahadashaSection />
-    </main>
+    </div>
   );
 }

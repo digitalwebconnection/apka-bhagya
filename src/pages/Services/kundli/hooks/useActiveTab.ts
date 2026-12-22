@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import type { KundliTabId } from "../types/kundli";
 
@@ -44,15 +44,12 @@ export function useActiveTab() {
     [setSearchParams]
   );
 
-  useEffect(() => {
-    const label = KUNDLI_TABS.find((t) => t.id === activeTab)?.label ?? activeTab;
-    setAnnouncement(`${label} section active`);
-  }, [activeTab]);
-
   return {
     activeTab,
     setActiveTab,
     tabs: KUNDLI_TABS,
-    announcement,
+    announcement:
+      announcement ||
+      `${KUNDLI_TABS.find((t) => t.id === activeTab)?.label ?? activeTab} section active`,
   };
 }

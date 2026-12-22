@@ -37,20 +37,6 @@ export default function AshtakootaDetailsSection({
   const [selectedKey, setSelectedKey] = useState<KootaKey>(defaultSelectedKey);
   const [filter, setFilter] = useState<KootaFilter>("all");
 
-  useMemo(() => {
-    let full = 0;
-    let partial = 0;
-    let low = 0;
-    for (const k of kootas) {
-      const s = getKootaStatus(k.score, k.maxScore);
-      if (s === "full") full += 1;
-      else if (s === "partial") partial += 1;
-      else low += 1;
-    }
-    return { fullCount: full, partialCount: partial, lowCount: low };
-  }, [kootas]);
-
-
   const filteredKootas = useMemo(() => {
     if (filter === "all") return kootas;
     return kootas.filter((k) => getKootaStatus(k.score, k.maxScore) === filter);

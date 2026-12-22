@@ -1,4 +1,5 @@
 import { ShieldCheck } from 'lucide-react'
+import { BRAND_NAME, CONTACT_INFO } from '../../config/site'
 import LegalPageLayout, { type LegalSectionItem } from './LegalPageLayout'
 
 const SECTIONS: LegalSectionItem[] = [
@@ -42,7 +43,7 @@ const SECTIONS: LegalSectionItem[] = [
     id: 'your-rights',
     title: 'Your Control & Contact',
     paragraphs: [
-      'You can clear locally stored birth details from your browser at any time. If you have questions about how your information is handled or wish to request deletion of any correspondence, please contact us at hello@astrostudio.example.',
+      `You can clear locally stored birth details from your browser at any time. If you have questions about how your information is handled or wish to request deletion of any correspondence, please contact us at ${CONTACT_INFO.email}.`,
     ],
   },
 ]
@@ -52,7 +53,7 @@ export default function PrivacyPolicyPage() {
     <LegalPageLayout
       titlePrefix="Privacy"
       titleHighlight="Policy"
-      metaTitle="Privacy Policy | Apka Bhagya"
+      metaTitle={`Privacy Policy | ${BRAND_NAME}`}
       metaDescription="Learn how Apka Bhagya handles your birth details, browser storage, theme preferences, and personal privacy."
       badge="Privacy & Data Care"
       icon={ShieldCheck}

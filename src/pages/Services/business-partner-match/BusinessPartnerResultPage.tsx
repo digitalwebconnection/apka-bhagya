@@ -23,7 +23,7 @@ export default function BusinessPartnerResultPage() {
 
   useEffect(() => {
     const prev = document.title;
-    document.title = "Business Partner Match Result | Apkabhagya";
+    document.title = "Business Partner Match Result | Apka Bhagya";
     window.scrollTo(0, 0);
     return () => {
       document.title = prev;

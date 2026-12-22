@@ -7,7 +7,7 @@ import KundliHeroFormSection from "./sections/KundliHeroFormSection";
 export default function FreeKundliPage() {
   useEffect(() => {
     const prevTitle = document.title;
-    document.title = "Free Kundli Online by Date of Birth | apkabhagya";
+    document.title = "Free Kundli Online by Date of Birth | Apka Bhagya";
 
     const setMeta = (name: string, content: string) => {
       let el = document.querySelector<HTMLMetaElement>(`meta[name="${name}"]`);
@@ -62,11 +62,11 @@ export default function FreeKundliPage() {
   }, []);
 
   return (
-    <main>
+    <div>
       <KundliHeroFormSection />
       <HowItWorksSection />
       {/* <WhatYouGetSection /> */}
       <KundliFaqSection />
-    </main>
+    </div>
   );
 }

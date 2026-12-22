@@ -6,17 +6,17 @@ import ZodiacCompatibility from "./sections/ZodiacCompatibility";
 export default function LoveCalculatorPage() {
   useEffect(() => {
     const prevTitle = document.title;
-    document.title = "Love Calculator — Check Compatibility | Apkabhagya";
+    document.title = "Love Calculator — Check Compatibility | Apka Bhagya";
     return () => {
       document.title = prevTitle;
     };
   }, []);
 
   return (
-    <main>
+    <div>
       <LoveHero />
       <LoveFormSection />
       <ZodiacCompatibility />
-    </main>
+    </div>
   );
 }

@@ -101,7 +101,7 @@ export default function Navbar() {
           </span>
           <span className="relative inline-flex items-baseline">
             <span className="font-heading text-xl font-bold tracking-tight text-(--tone-text)">
-              apkabhagya
+              Apka Bhagya
             </span>
             <span
               aria-hidden="true"

@@ -5,6 +5,7 @@ import {
   useCallback,
   useEffect,
   useId,
+  useMemo,
   useState,
 } from "react";
 import { motion, useReducedMotion, useSpring } from "framer-motion";
@@ -47,8 +48,21 @@ export default function RefractiveGlassCard({
   const shouldReduceMotion = useReducedMotion();
   const rawId = useId();
   const filterId = `kundli-glass-refraction-${rawId.replace(/:/g, "")}`;
-  const [isHoverDevice, setIsHoverDevice] = useState(false);
-  const [canDisplace, setCanDisplace] = useState(false);
+  const [isHoverDevice, setIsHoverDevice] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      Boolean(window.matchMedia?.(HOVER_QUERY).matches),
+  );
+  const canDisplace = useMemo(() => {
+    if (typeof CSS === "undefined" || typeof CSS.supports !== "function") {
+      return false;
+    }
+    const probe = `url(#${filterId}) blur(2px)`;
+    return (
+      CSS.supports("backdrop-filter", probe) ||
+      CSS.supports("-webkit-backdrop-filter", probe)
+    );
+  }, [filterId]);
 
   const specularX = useSpring(0, SPRING);
   const specularY = useSpring(0, SPRING);
@@ -57,20 +71,10 @@ export default function RefractiveGlassCard({
   useEffect(() => {
     if (typeof window === "undefined" || !window.matchMedia) return;
     const query = window.matchMedia(HOVER_QUERY);
-    setIsHoverDevice(query.matches);
     const onChange = (e: MediaQueryListEvent) => setIsHoverDevice(e.matches);
     query.addEventListener("change", onChange);
     return () => query.removeEventListener("change", onChange);
   }, []);
-
-  useEffect(() => {
-    if (typeof CSS === "undefined" || typeof CSS.supports !== "function") return;
-    const probe = `url(#${filterId}) blur(2px)`;
-    setCanDisplace(
-      CSS.supports("backdrop-filter", probe) ||
-        CSS.supports("-webkit-backdrop-filter", probe)
-    );
-  }, [filterId]);
 
   const handlePointerMove = useCallback(
     (e: ReactPointerEvent<HTMLDivElement>) => {

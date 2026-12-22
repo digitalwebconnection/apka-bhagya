@@ -7,7 +7,7 @@ import WhatWeAnalyseSection from "./sections/WhatWeAnalyseSection";
 export default function RelocationScorePage() {
   useEffect(() => {
     const prev = document.title;
-    document.title = "Relocation Score — Vedic Astrocartography & Move Analysis | Apkabhagya";
+    document.title = "Relocation Score — Vedic Astrocartography & Move Analysis | Apka Bhagya";
     return () => {
       document.title = prev;
     };

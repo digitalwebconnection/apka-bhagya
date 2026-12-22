@@ -7,7 +7,7 @@ import WhyPartnerMatchSection from "./sections/WhyPartnerMatchSection";
 export default function BusinessPartnerMatchPage() {
   useEffect(() => {
     const prev = document.title;
-    document.title = "Business Partner Match — Co-founder Compatibility | Apkabhagya";
+    document.title = "Business Partner Match — Co-founder Compatibility | Apka Bhagya";
     return () => {
       document.title = prev;
     };

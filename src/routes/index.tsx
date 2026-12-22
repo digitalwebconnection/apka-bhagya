@@ -4,7 +4,7 @@ import Loader from "../components/common/Loader";
 import { PATHS } from "./paths";
 import { servicesRoutes } from "./servicesRoutes";
 
-const About = lazy(() => import("../pages/About/About"));
+const AboutPage = lazy(() => import("../pages/About"));
 const Contact = lazy(() => import("../pages/Contact/Contact"));
 const Home = lazy(() => import("../pages/Home/Home"));
 const NotFound = lazy(() => import("../pages/NotFound/NotFound"));
@@ -19,7 +19,7 @@ export default function AppRoutes() {
     <Suspense fallback={<Loader variant="page" />}>
       <Routes>
       <Route path={PATHS.home} element={<Home />} />
-      <Route path={PATHS.about} element={<About />} />
+      <Route path={PATHS.about} element={<AboutPage />} />
       <Route path={PATHS.contact} element={<Contact />} />
       <Route path={PATHS.privacyPolicy} element={<PrivacyPolicyPage />} />
       <Route path={PATHS.terms} element={<TermsPage />} />

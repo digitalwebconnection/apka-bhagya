@@ -30,7 +30,6 @@ function parseTimeProgress(birthTime: string, unknownTime: boolean): number {
 export default function BasicTab({ data }: BasicTabProps) {
   const { isNight } = useTheme();
   const [, setActiveSection] = useState<string>("basic-birth");
-  const [] = useState(false);
 
   const accentText = isNight ? "text-gold" : "text-brown";
   const accentRule = isNight ? "border-gold/75" : "border-brown/70";

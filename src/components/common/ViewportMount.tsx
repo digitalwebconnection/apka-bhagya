@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
+import { Suspense, useRef, useState, type ReactNode } from "react";
 import { useInViewport } from "../../lib/devicePerf";
 
 interface ViewportMountProps {
@@ -20,12 +20,9 @@ export default function ViewportMount({
   const hostRef = useRef<HTMLDivElement>(null);
   const inView = useInViewport(hostRef, rootMargin);
   const [hasBeenInView, setHasBeenInView] = useState(false);
-
-  useEffect(() => {
-    if (inView) {
-      setHasBeenInView(true);
-    }
-  }, [inView]);
+  if (inView && !hasBeenInView) {
+    setHasBeenInView(true);
+  }
 
   const shouldRender = keepMounted ? hasBeenInView || inView : inView;
 

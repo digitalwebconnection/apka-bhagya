@@ -283,7 +283,7 @@ export default function HeroSection({
                 className={`relative flex flex-col gap-2 rounded-2xl border p-1.5 backdrop-blur-md sm:flex-row sm:items-center ${
                   isNight
                     ? "border-border-dark bg-[#16110C]/95 shadow-[0_14px_38px_-14px_rgba(0,0,0,0.75)]"
-                    : "border-[#E5D3B3] bg-white/95 shadow-[0_12px_34px_-14px_rgba(124,77,43,0.16)]"
+                    : "border-[#E5D3B3] bg-white/95 shadow-[0_12px_34px_-14px_rgba(124,77,43,0.16)]"  
                 }`}
               >
                 <div className="flex min-w-0 flex-1 items-center gap-1">

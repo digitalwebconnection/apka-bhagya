@@ -43,8 +43,8 @@ export default function KundliMatchingResultPage() {
   useEffect(() => {
     const prevTitle = document.title;
     document.title = result
-      ? `${result.boy.name} & ${result.girl.name} Kundli Matching Report | Apkabhagya`
-      : "Kundli Matching Report | Apkabhagya";
+      ? `${result.boy.name} & ${result.girl.name} Kundli Matching Report | Apka Bhagya`
+      : "Kundli Matching Report | Apka Bhagya";
 
     let robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
     const prevRobots = robots?.content ?? "index,follow";

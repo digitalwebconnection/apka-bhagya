@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { AlertCircle, Calendar, Clock, MapPin } from "lucide-react";
 import { MATCHING_CITIES } from "../../kundli-match/data/cities";
 import type {
@@ -51,15 +51,16 @@ export default function BirthDetailsFields({
   const uid = useId().replace(/:/g, "");
   const id = (s: string) => `${uid}-${idPrefix}-${s}`;
   const [query, setQuery] = useState(value.place?.displayName ?? "");
-  const [open, setOpen] = useState(false);
-  const [active, setActive] = useState(-1);
-  const today = new Date().toISOString().slice(0, 10);
-
-  useEffect(() => {
+  const [prevDisplayName, setPrevDisplayName] = useState(value.place?.displayName);
+  if (value.place?.displayName !== prevDisplayName) {
+    setPrevDisplayName(value.place?.displayName);
     if (value.place?.displayName) {
       setQuery(value.place.displayName);
     }
-  }, [value.place?.displayName]);
+  }
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(-1);
+  const [today] = useState(() => new Date().toISOString().slice(0, 10));
 
   const matches = useMemo(() => {
     const q = query.trim().toLowerCase();

@@ -4,7 +4,7 @@ import LearnGuideSection from "./sections/LearnGuideSection";
 export default function LearnGuidePage() {
   useEffect(() => {
     const prev = document.title;
-    document.title = "Vedic Astrology Guide | Apkabhagya";
+    document.title = "Vedic Astrology Guide | Apka Bhagya";
     return () => {
       document.title = prev;
     };

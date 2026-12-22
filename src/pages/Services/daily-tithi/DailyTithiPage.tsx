@@ -30,7 +30,7 @@ export default function PanchangPage() {
 
   useEffect(() => {
     const prevTitle = document.title;
-    document.title = `Today's Panchang — ${data.formattedShortDate} | Apkabhagya`;
+    document.title = `Today's Panchang — ${data.formattedShortDate} | Apka Bhagya`;
 
     let meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
     if (!meta) {

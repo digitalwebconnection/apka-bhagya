@@ -161,7 +161,6 @@ export default function ResultHeaderSection({
   const prefersReducedMotion = Boolean(useReducedMotion());
   const [isMobile, setIsMobile] = useState(false);
   const [lowEndOrNoWebGL] = useState(() => detectLowEndOrNoWebGL());
-  const [] = useState(false);
   const useStaticFallback = prefersReducedMotion || lowEndOrNoWebGL;
 
   useEffect(() => {

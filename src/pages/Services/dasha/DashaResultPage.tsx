@@ -48,8 +48,8 @@ export default function DashaResultPage() {
   useEffect(() => {
     const prevTitle = document.title;
     document.title = formInput
-      ? `${formInput.name}'s Vimshottari Dasha Report | Apkabhagya`
-      : "Dasha Report | Apkabhagya";
+      ? `${formInput.name}'s Vimshottari Dasha Report | Apka Bhagya`
+      : "Dasha Report | Apka Bhagya";
     return () => {
       document.title = prevTitle;
     };
@@ -78,7 +78,7 @@ export default function DashaResultPage() {
 
   if (!result) {
     return (
-      <main>
+      <div>
         <Section
           surface="base"
           className="flex min-h-[70vh] items-center justify-center pt-28 pb-20"
@@ -106,12 +106,12 @@ export default function DashaResultPage() {
             </div>
           </div>
         </Section>
-      </main>
+      </div>
     );
   }
 
   return (
-    <main>
+    <div>
       <DashaSnapshotSection result={result} />
       <LifeTimelineSection mahadashas={result.mahadashas} />
       <SubPeriodsBreakdownSection currentMahadasha={result.currentMahadasha} />
@@ -123,6 +123,6 @@ export default function DashaResultPage() {
 
 
 
-    </main>
+    </div>
   );
 }

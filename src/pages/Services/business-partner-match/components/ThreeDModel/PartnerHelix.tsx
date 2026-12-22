@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { Float, useTexture } from "@react-three/drei";
 import * as THREE from "three";
@@ -20,9 +20,20 @@ export default function PartnerHelix({
   animate,
   lightweight = false,
 }: PartnerHelixProps) {
-  const handTex = useTexture(HAND_IMG);
-  handTex.colorSpace = THREE.SRGBColorSpace;
-  handTex.anisotropy = 8;
+  const rawHandTex = useTexture(HAND_IMG);
+  const handTex = useMemo(() => {
+    const tex = rawHandTex.clone();
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 8;
+    tex.needsUpdate = true;
+    return tex;
+  }, [rawHandTex]);
+
+  useEffect(() => {
+    return () => {
+      handTex.dispose();
+    };
+  }, [handTex]);
 
   const handGroupRef = useRef<THREE.Group>(null);
 

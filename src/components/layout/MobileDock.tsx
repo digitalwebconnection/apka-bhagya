@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
-import { BookOpen, Grid2X2, Home } from 'lucide-react'
+import { BookOpen, Grid2X2, Home, Info } from 'lucide-react'
 import { PATHS } from '../../routes/paths'
 import ToolsSheet from './ToolsSheet'
 
@@ -36,6 +36,13 @@ export default function MobileDock() {
             <NavLink to="/" end className={({ isActive }) => linkClass(isActive)}>
               <Home className="h-4 w-4" aria-hidden="true" />
               <span>Home</span>
+            </NavLink>
+          </li>
+
+          <li>
+            <NavLink to={PATHS.about} className={({ isActive }) => linkClass(isActive)}>
+              <Info className="h-4 w-4" aria-hidden="true" />
+              <span>About</span>
             </NavLink>
           </li>
 

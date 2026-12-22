@@ -558,8 +558,6 @@ html[data-theme-fade="active"] body {
   position: sticky;
   top: var(--panchang-nav-offset, 57px);
   z-index: 30;
-  container-type: scroll-state;
-  container-name: panchang-subnav;
 }
 
 @media (min-width: 768px) {
@@ -580,22 +578,20 @@ html[data-theme-fade="active"] body {
   background-color: rgb(20 16 12 / 0.92);
 }
 
-@container panchang-subnav scroll-state(stuck: top) {
-  .panchang-subnav-inner {
-    background-color: rgb(255 255 255 / 0.97);
-    border-color: #DFC8A6;
-    box-shadow: 0 8px 24px -10px rgb(124 77 43 / 0.16);
-  }
+.panchang-subnav-shell.is-stuck .panchang-subnav-inner {
+  background-color: rgb(255 255 255 / 0.97);
+  border-color: #DFC8A6;
+  box-shadow: 0 8px 24px -10px rgb(124 77 43 / 0.16);
+}
 
-  [data-mode="night"] .panchang-subnav-inner {
-    background-color: rgb(14 11 8 / 0.97);
-    border-color: #3A2C1E;
-    box-shadow: 0 10px 26px -10px rgb(0 0 0 / 0.65);
-  }
+[data-mode="night"] .panchang-subnav-shell.is-stuck .panchang-subnav-inner {
+  background-color: rgb(14 11 8 / 0.97);
+  border-color: #3A2C1E;
+  box-shadow: 0 10px 26px -10px rgb(0 0 0 / 0.65);
 }
 
 .panchang-subnav-links {
-  scroll-target-group: auto;
+  scroll-initial-target: auto;
   scrollbar-width: none;
 }
 
